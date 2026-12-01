@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-form Movie Generation with AI | vanipy</title>
+<meta name="description" content="Open-source agent skills and multi-agent studios for turning a story into a multi-scene film with AI: StateWeaver and the alternatives to compare it with.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.55; background: #0f1115; color: #e8e9ec; }
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 .35rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 .25rem; border-bottom: 1px solid #2a2e38; padding-bottom: .35rem; }
+  h2 .permalink { margin-left: .55rem; padding: 0 .4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #9aa1ad; font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; vertical-align: middle; }
+  h2 .permalink:hover, h2 .permalink:focus-visible { border-color: #7db4ff; color: #fff; }
+  p.sub { color: #9aa1ad; margin-top: 0; }
+  .hero { margin: 1.2rem 0 1.8rem; }
+  .hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid #2a2e38; }
+  .hero figcaption { color: #9aa1ad; font-size: .82rem; margin-top: .45rem; }
+  p.note { color: #9aa1ad; font-size: .9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .9rem; margin-top: 1rem; }
+  .card { background: #171a21; border: 1px solid #2a2e38; border-radius: 10px; padding: 1rem 1.1rem; }
+  .card h3 { margin: 0 0 .15rem; font-size: 1.02rem; }
+  .card h3 a { color: #7db4ff; text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .tag { display: inline-block; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: .1rem .45rem; margin-bottom: .5rem; }
+  .tag.skill { background: #14324f; color: #8fc3ff; }
+  .tag.model { background: #2e1e3a; color: #cfa8f0; }
+  .tag.service { background: #1e3a2a; color: #8fd9a8; }
+  .tag.tool { background: #3a2f14; color: #e3c573; }
+  .card p { margin: .4rem 0; font-size: .92rem; color: #c6cbd4; }
+  .card .command-row { display: flex; align-items: stretch; gap: .4rem; margin-top: .35rem; }
+  .card code { display: block; flex: 1 1 auto; min-width: 0; background: #0d0f13; border: 1px solid #2a2e38; border-radius: 5px; padding: .15rem .5rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .8rem; line-height: 1.55; color: #a8e6a1; margin-top: 0; letter-spacing: 0; font-variant-ligatures: none; font-kerning: none; white-space: pre-wrap; overflow-wrap: normal; overflow-x: auto; vertical-align: top; }
+  .command-token { display: inline-block; white-space: nowrap; }
+  @media (max-width: 520px) { .card .command-row { flex-direction: column; gap: .35rem; } .copy-command { align-self: flex-end; } }
+  .copy-command { flex: 0 0 auto; min-height: 2rem; padding: .15rem .5rem; border: 1px solid #39414d; border-radius: 5px; background: #20242d; color: #d7dbe2; font: inherit; font-size: .75rem; cursor: pointer; }
+  .copy-command:hover, .copy-command:focus-visible { border-color: #7db4ff; color: #fff; }
+  .meta { font-size: .8rem; color: #7d8490; }
+  ol.pipeline { color: #c6cbd4; }
+  ol.pipeline li { margin: .3rem 0; }
+  a { color: #7db4ff; }
+  footer { margin-top: 3rem; font-size: .82rem; color: #7d8490; border-top: 1px solid #2a2e38; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Long-form Movie Generation with AI</h1>
+  <p class="sub">Tools that turn a story into a multi-scene film, where the hard part is keeping characters, props and scenes consistent from clip to clip. Starts with StateWeaver, then the alternatives to compare it with. Sibling pages: <a href="/skills/anime/">2D anime video with AI</a> and <a href="/skills/motion/">Motion &amp; content creation</a>.</p>
+
+  <h2 id="stateweaver">StateWeaver <span class="meta">(the pick)</span><button class="permalink" type="button" data-section="stateweaver" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Linked, not copied: the code stays in the author's repository, so you get their updates and their license terms stay attached. It is a full studio (Python API plus a web UI), not a single skill file. It also ships its own role instructions under <code>skills/studio</code>.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag tool">multi-agent studio</span>
+      <h3><a href="https://github.com/ghost233lism/StateWeaver">StateWeaver</a></h3>
+      <p>Multi-agent video studio for stories that span many scenes and clips (paper: arXiv 2611.34290, released 2026-11-26). Later shots inherit verified character, prop and scene states; a chief director assigns story units to Sets, set directors plan, generate and review clips, and the studio exports the assembled film. Needs a text model, an image model and a video model: either a self-hosted H3 Ref2VA runtime on a GPU host or any video API you map in its provider registry.</p>
+      <p class="meta">License: CC BY-NC 4.0 (non-commercial use only; keep the attribution). Not tested here. <a href="https://ghost233lism.github.io/StateWeaver-page/">Project page</a>.</p>
+      <div class="command-row"><code>git clone https://github.com/ghost233lism/StateWeaver.git</code><button class="copy-command" type="button" data-command="git clone https://github.com/ghost233lism/StateWeaver.git" aria-label="Copy command">Copy</button></div>
+      <div class="command-row"><code>uv sync --locked --no-dev --python 3.12</code><button class="copy-command" type="button" data-command="uv sync --locked --no-dev --python 3.12" aria-label="Copy command">Copy</button></div>
+      <div class="command-row"><code>pnpm install --frozen-lockfile --prod=false</code><button class="copy-command" type="button" data-command="pnpm install --frozen-lockfile --prod=false" aria-label="Copy command">Copy</button></div>
+    </div>
+  </div>
+
+  <h2 id="alternatives-studios">Alternatives: full studios <span class="meta">(open source, run on your machine)</span><button class="permalink" type="button" data-section="alternatives-studios" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Same job (story in, assembled film out). All of them call model APIs you pay for directly unless noted, so check each README for what runs locally.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag tool">multi-agent studio</span>
+      <h3><a href="https://github.com/HKUDS/ViMax">ViMax</a></h3>
+      <p>Director, screenwriter, producer and video generator in one pipeline: script, storyboard, references, first frames, camera continuity and final assembly, with a web UI and a terminal UI. By HKUDS (paper: arXiv 2606.07649). MIT. The most-starred option here.</p>
+      <p class="meta">You configure an LLM, an image generator and a video generator with your own API keys.</p>
+      <div class="command-row"><code>uv tool install vimax</code><button class="copy-command" type="button" data-command="uv tool install vimax" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag tool">video platform</span>
+      <h3><a href="https://github.com/openstory-so/openstory">OpenStory</a></h3>
+      <p>Open-source platform for turning a one-line brief into a styled video sequence, with its own agent skills (setup, create-style, create-sequence, stitch). Runs locally with Bun, no Docker or database to set up. MIT.</p>
+      <p class="meta">You pay each provider directly (fal, OpenRouter, Google or xAI keys). Agent skills live in <a href="https://github.com/openstory-so/skills">openstory-so/skills</a> (MIT).</p>
+      <div class="command-row"><code>git clone https://github.com/openstory-so/openstory.git</code><button class="copy-command" type="button" data-command="git clone https://github.com/openstory-so/openstory.git" aria-label="Copy command">Copy</button></div>
+      <div class="command-row"><code>bun install &amp;&amp; bun dev</code><button class="copy-command" type="button" data-command="bun install &amp;&amp; bun dev" aria-label="Copy command">Copy</button></div>
+      <div class="command-row"><code>npx skills add openstory-so/skills</code><button class="copy-command" type="button" data-command="npx skills add openstory-so/skills" aria-label="Copy command">Copy</button></div>
+    </div>
+  </div>
+
+  <h2 id="alternatives-skills">Alternatives: agent skills <span class="meta">(instruction packs an agent loads)</span><button class="permalink" type="button" data-section="alternatives-skills" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Lighter than a studio: skills your coding agent follows. None have been tested here.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag skill">agent skill</span>
+      <h3><a href="https://github.com/talsiach/take-one">Take One</a></h3>
+      <p>Claude Code skill that goes from one line to a finished, reviewed short film, ad or music video: idea, script, visuals, voice, music, edit. Code-only mode is free and renders frames in code; real people and moving shots need paid image and video services, and it asks before spending. MIT (a few adapted files are Apache-2.0).</p>
+      <p class="meta">Aimed at launch videos, ads and music videos more than long story films. The README names its own author's affiliate link for one provider; this page links the repository only.</p>
+      <div class="command-row"><code>npx skills add talsiach/take-one -g -a claude-code</code><button class="copy-command" type="button" data-command="npx skills add talsiach/take-one -g -a claude-code" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag skill">agent skill</span>
+      <h3><a href="https://github.com/zhangzhangco/film-production-skills">film-production-skills</a></h3>
+      <p>Seven provider-neutral skills that hand artifacts to each other with traceable IDs: screenplay breakdown, story planning, asset design, shot planning, generation-ready prompts, media execution, editorial review. Closest in spirit to StateWeaver's continuity tracking, as plain skill files. MIT.</p>
+      <p class="meta">Install one skill or all.</p>
+      <div class="command-row"><code>npx skills add zhangzhangco/film-production-skills --skill &#x27;*&#x27;</code><button class="copy-command" type="button" data-command="npx skills add zhangzhangco/film-production-skills --skill &#x27;*&#x27;" aria-label="Copy command">Copy</button></div>
+    </div>
+  </div>
+
+  <h2 id="alternatives-research">Alternatives: research code <span class="meta">(models and papers, GPU needed)</span><button class="permalink" type="button" data-section="alternatives-research" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Closer to papers than products. Check the license before any use beyond research.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag model">research code</span>
+      <h3><a href="https://github.com/showlab/MovieAgent">MovieAgent</a></h3>
+      <p>Multi-agent chain-of-thought planning that turns a script into scenes, shots and character-consistent clips (NUS Show Lab, 2025). The repository shows no license file, so reuse rights are unclear; last pushed 2025-03-26.</p>
+      <p class="meta">Needs CUDA 12.1 and PyTorch 2.4 for the ROICtrl weights. <a href="https://weijiawu.github.io/MovieAgent/">Project page</a>.</p>
+      <div class="command-row"><code>git clone https://github.com/showlab/MovieAgent.git</code><button class="copy-command" type="button" data-command="git clone https://github.com/showlab/MovieAgent.git" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag model">open model</span>
+      <h3><a href="https://github.com/yihao-meng/HoloCine">HoloCine</a></h3>
+      <p>CVPR 2026 highlight: one model that generates a whole multi-shot cinematic narrative at once instead of stitching clips, with checkpoints for videos over a minute. CC BY-NC-SA 4.0 (non-commercial, share-alike).</p>
+      <p class="meta">A 14B model: expect a large GPU. FlashAttention recommended.</p>
+      <div class="command-row"><code>git clone https://github.com/yihao-meng/HoloCine.git</code><button class="copy-command" type="button" data-command="git clone https://github.com/yihao-meng/HoloCine.git" aria-label="Copy command">Copy</button></div>
+    </div>
+  </div>
+
+  <footer>
+    Facts on this page (licenses, install lines, scope) were read from each project's own README and the GitHub API on 2026-12-01 by Instinct (an AI assistant). Nothing here has been run or tested. Licenses and star counts change; confirm on each repository before relying on them. Entries link to the originals and no code is copied into this repository.
+  </footer>
+</main>
+<script>
+  document.querySelectorAll(".command-row code").forEach((code) => {
+    const command = code.textContent;
+    const parts = command.match(/\s+|\S+/g) || [];
+    code.replaceChildren(...parts.map((part) => {
+      if (/^\s+$/.test(part)) return document.createTextNode(part);
+      const token = document.createElement("span");
+      token.className = "command-token";
+      token.textContent = part;
+      return token;
+    }));
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-command");
+    if (!button) return;
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(button.dataset.command);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".permalink");
+    if (!button) return;
+    const original = button.textContent;
+    const url = location.origin + location.pathname + "#" + button.dataset.section;
+    try {
+      await navigator.clipboard.writeText(url);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+</script>
+<p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+</body>
+</html>
