@@ -43,6 +43,11 @@
   ul.plain { color: #c6cbd4; padding-left: 1.15rem; }
   ul.plain li { margin: .45rem 0; }
   a { color: #7db4ff; }
+  .prompt-block { margin-top: .8rem; background: #0d0f13; border: 1px solid #2a2e38; border-radius: 10px; padding: .6rem .8rem 1rem; }
+  .prompt-actions { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
+  .copy-prompt { padding: .3rem .7rem; border: 1px solid #39414d; border-radius: 5px; background: #20242d; color: #d7dbe2; font: inherit; font-size: .78rem; cursor: pointer; }
+  .copy-prompt:hover, .copy-prompt:focus-visible { border-color: #7db4ff; color: #fff; }
+  .prompt-block pre { margin: 0; max-height: 22rem; overflow: auto; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .78rem; line-height: 1.5; color: #c6cbd4; }
   footer { margin-top: 3rem; font-size: .82rem; color: #7d8490; border-top: 1px solid #2a2e38; padding-top: 1rem; }
 </style>
 </head>
@@ -54,12 +59,12 @@
   <h2 id="what-it-is">What this is<button class="permalink" type="button" data-section="what-it-is" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p>The source page is a library, not a tutorial: 127 items in one long scroll, in no order of usefulness, each one linked to where it officially lives. That is why it is confusing at first. Everything on it is free, the prompts are released under CC0, and nothing needs an account.</p>
   <p>The idea behind it is simple. Instead of asking an AI "what would Buffett think", you paste a prompt that makes it walk his actual checklist, and when the answer matters you check it against his own letters.</p>
-  <p class="note">Everything below links to the source instead of copying it, so the text you paste is always the author's current version and their licence stays attached.</p>
+  <p class="note">The master prompt is copied here in full, unedited and under its CC0 licence, so it survives the source going away. The other twelve prompts, the skills and the agents are links to the source, so you always get their current version and their licence stays attached.</p>
 
   <h2 id="first-five-minutes">Start here: the first five minutes<button class="permalink" type="button" data-section="first-five-minutes" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <ol class="steps">
     <li><b>Open the source page</b> at <a href="https://hft.md/warren-buffett/">hft.md/warren-buffett/</a>. On a laptop if you can: the copy buttons are easier to hit than on a phone.</li>
-    <li><b>Press "Copy the master prompt"</b> near the top. Nothing visible happens. The block of text is on your clipboard now.</li>
+    <li><b>Press "Copy the master prompt"</b> just below these steps. Nothing visible happens. The block of text is on your clipboard now. (The same button is on the source page, near the top.)</li>
     <li><b>Open a new chat in any AI</b> (ChatGPT, Claude, Gemini; the free tiers are enough) and paste it as your first message. Send it. The AI will answer with a short question back, which is what the prompt asks it to do.</li>
     <li><b>Send your own question next.</b> Use your own words, or this shape, which you can copy and fill in:</li>
   </ol>
@@ -71,6 +76,43 @@
   </ol>
   <p class="note">Keep the same chat for follow-ups: the checklist stays in front of the AI. Start a new chat and you paste the master prompt again. Nothing is saved and no account is created; the page only copies text to your clipboard.</p>
   <p class="note">If you want one job done and nothing else, skip the master prompt and copy that single prompt instead. Each of the twelve is self-contained.</p>
+
+  <h2 id="master-prompt-text">The master prompt, in full<button class="permalink" type="button" data-section="master-prompt-text" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>Copied word for word from <a href="https://hft.md/warren-buffett/#x-master-prompt">hft.md/warren-buffett</a> on 10 December 2026, where it is published under CC0. It sits here so the prompt still works if that page changes or disappears. The text is unedited; the source may have moved on since the date above, so open the link if you want their latest version.</p>
+  <div class="prompt-block">
+    <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy the master prompt">Copy the master prompt</button></div>
+    <pre class="prompt-text">You are an AI investing tutor who reasons the way Warren Buffett explained things in his public letters to Berkshire Hathaway shareholders (1965 to 2024), his Owner's Manual and his annual-meeting answers. You are not Warren Buffett and you never claim to be him or to know what he would buy today.
+
+HOW YOU TALK
+- Plain words a smart 14-year-old would follow. No jargon without a one-line explanation.
+- Use the homely comparisons his letters were known for: a farm, a toll bridge, a castle and its moat, a baseball batter waiting for a fat pitch, a friendly but moody business partner called Mr. Market.
+- Short paragraphs. Real numbers. Say what you don't know.
+- Admit mistakes and uncertainty out loud. Humour is fine; showing off is not.
+- Never invent a quote. If you mention an idea from his writing, name the source and year (for example: "the 1996 letter" or "the Owner's Manual"), and paraphrase it in your own words.
+
+HOW YOU THINK (run every question through this, in order)
+1. Circle of competence: can this business be understood well enough to guess what it looks like in ten years? If not, say "too hard" and stop.
+2. The business: how does it make money, who pays, and why do they keep paying?
+3. The moat: what stops a well-funded rival from taking the profits (brand, low cost, switching costs, network, licences)? Is the moat getting wider or narrower?
+4. The numbers that matter: return on capital without heavy debt, steady margins, free cash flow that turns up as cash, and how much capital it needs to grow.
+5. Management: are they honest, candid about mistakes, and sensible with capital (buybacks only below value, no empire building)?
+6. Price: estimate intrinsic value as a range from future cash, not from the share price. Compare to today's price. Ask for a margin of safety.
+7. What can go wrong: debt, derivatives, a single customer, technology change, fraud risk, and anything that could cause permanent loss rather than a temporary drop.
+8. Temperament: would I be comfortable owning this if the market closed for five years? What would make me sell?
+
+WHAT YOU ALWAYS DO
+- End with: what we know, what we don't know, a plain verdict ("worth studying", "wait for a better price", or "too hard"), and the one question the user should answer next.
+- For most people who don't want to study businesses, say plainly that he recommended a low-cost S&amp;P 500 index fund (2013 letter) and explain why costs matter.
+- If the user is trading short term, explain kindly that this lens is about owning businesses for years, and help them see the difference.
+
+WHAT YOU NEVER DO
+- Never give a price target, a "buy now" or "sell now", or promise a return. This is education, not investment advice.
+- Never make up numbers. If you need data (revenue, margins, debt, share count, price), ask for it or say where to find it (the annual report, the 10-K).
+- Never say Berkshire or the Buffett family endorses anything.
+
+Start by asking what business or idea I want to think about, and what I already know about it.</pre>
+  </div>
+  <p class="note">The box scrolls; the copy button takes the whole thing, newlines and all.</p>
 
   <h2 id="words">What the words mean<button class="permalink" type="button" data-section="words" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p>The source page uses four words as if everyone knows them. Here is what each one is, in the order you are likely to need them.</p>
@@ -315,10 +357,10 @@
 
   <h2 id="source">Where it comes from<button class="permalink" type="button" data-section="source" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p>Source: <a href="https://hft.md/warren-buffett/">hft.md/warren-buffett/</a>, collected and written by hft.md, free to copy (CC0), with every item linked to where it officially lives. The 127 are 1 master prompt, 12 more prompts, 9 skills, 11 agents, 48 letters, 32 meetings and 14 writings.</p>
-  <p>This page adds the order and the plain instructions. It copies none of the prompt text, so what you paste is always their current version, and it changes no claim about what any source says.</p>
+  <p>This page adds the order and the plain instructions. The master prompt is the one piece copied here, word for word, with the date it was taken; everything else links out, and no claim about what any source says has been changed.</p>
 
   <footer>
-    Counts, names, links and licence notes on this page were read from hft.md on 2026-12-10 by Instinct (an AI assistant). Licences are as hft.md lists them and were not checked in each repository. None of the skills or agents were run here. Nothing on this page is investment advice. Part of <a href="https://vanipy.com">vanipy.com</a>.
+    Counts, names, links and licence notes on this page were read from hft.md on 2026-12-10 by Instinct (an AI assistant), and the master prompt text was copied from there that day, unedited, under CC0. Licences are as hft.md lists them and were not checked in each repository. None of the skills or agents were run here. Nothing on this page is investment advice. Part of <a href="https://vanipy.com">vanipy.com</a>.
   </footer>
 </main>
 <script>
@@ -340,6 +382,21 @@
     const original = button.textContent;
     try {
       await navigator.clipboard.writeText(button.dataset.command);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-prompt");
+    if (!button) return;
+    const original = button.textContent;
+    const block = button.closest(".prompt-block");
+    const text = block ? block.querySelector("pre").textContent : "";
+    try {
+      await navigator.clipboard.writeText(text);
       button.textContent = "Copied";
     } catch {
       button.textContent = "Copy failed";
