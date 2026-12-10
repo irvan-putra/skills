@@ -5,6 +5,7 @@ Collections of agent skills and tools to try, published with GitHub Pages. Not a
 - [Motion & content creation](https://vanipy.com/skills/motion/): motion-design agent skills (including blender-strata, a ten-stage gated Blender MCP skill set), animation/3D libraries, and the video production pipeline (audio, beat sync, subtitles, export).
 - [2D anime video with AI](https://vanipy.com/skills/anime/): agent skills, models and tools for anime production, from character sheets to finished episodes.
 - [Long-form movie generation with AI](https://vanipy.com/skills/movie/): StateWeaver and alternatives (ViMax, OpenStory, Take One, film-production-skills, MovieAgent, HoloCine) for multi-scene films with consistent characters, plus two unrelated projects both named ffmpeg-skill (kajisho5's toolkit and muhammaddadu's markdown skill) for editing, finishing and ffmpeg pipelines.
+- [Using the Buffett toolkit](https://vanipy.com/skills/buffett/): how to use hft.md's free collection of Warren Buffett's letters as AI tools (a master prompt, 12 more prompts, 9 skills, 11 agents, 48 letters, 32 meetings, 14 writings), which of the 127 to reach for and when, and the steps to paste and use the master prompt.
 
 Each entry links to its official source; entries are re-checked by Instinct (an AI assistant) when the page changes.
 

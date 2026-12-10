@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using the Buffett toolkit | vanipy</title>
+<meta name="description" content="How to actually use hft.md's free Warren Buffett toolkit: what the master prompt is for, how to paste it, and which of the 127 prompts, skills, agents, letters and meetings to reach for.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.55; background: #0f1115; color: #e8e9ec; }
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 .35rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 .25rem; border-bottom: 1px solid #2a2e38; padding-bottom: .35rem; }
+  h2 .permalink { margin-left: .55rem; padding: 0 .4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #9aa1ad; font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; vertical-align: middle; }
+  h2 .permalink:hover, h2 .permalink:focus-visible { border-color: #7db4ff; color: #fff; }
+  p.sub { color: #9aa1ad; margin-top: 0; }
+  p.note { color: #9aa1ad; font-size: .9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .9rem; margin-top: 1rem; }
+  .card { background: #171a21; border: 1px solid #2a2e38; border-radius: 10px; padding: 1rem 1.1rem; }
+  .card h3 { margin: 0 0 .15rem; font-size: 1.02rem; }
+  .card h3 a { color: #7db4ff; text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .tag { display: inline-block; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: .1rem .45rem; margin-bottom: .5rem; }
+  .tag.skill { background: #14324f; color: #8fc3ff; }
+  .tag.model { background: #2e1e3a; color: #cfa8f0; }
+  .tag.service { background: #1e3a2a; color: #8fd9a8; }
+  .tag.tool { background: #3a2f14; color: #e3c573; }
+  .card p { margin: .4rem 0; font-size: .92rem; color: #c6cbd4; }
+  .card .command-row { display: flex; align-items: stretch; gap: .4rem; margin-top: .35rem; }
+  .card code, .step code { display: block; flex: 1 1 auto; min-width: 0; background: #0d0f13; border: 1px solid #2a2e38; border-radius: 5px; padding: .15rem .5rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .8rem; line-height: 1.55; color: #a8e6a1; margin-top: 0; letter-spacing: 0; font-variant-ligatures: none; font-kerning: none; white-space: pre-wrap; overflow-wrap: normal; overflow-x: auto; vertical-align: top; }
+  .command-token { display: inline-block; white-space: nowrap; }
+  @media (max-width: 520px) { .card .command-row { flex-direction: column; gap: .35rem; } .copy-command { align-self: flex-end; } }
+  .copy-command { flex: 0 0 auto; min-height: 2rem; padding: .15rem .5rem; border: 1px solid #39414d; border-radius: 5px; background: #20242d; color: #d7dbe2; font: inherit; font-size: .75rem; cursor: pointer; }
+  .copy-command:hover, .copy-command:focus-visible { border-color: #7db4ff; color: #fff; }
+  .meta { font-size: .8rem; color: #7d8490; }
+  ol.steps { color: #c6cbd4; padding-left: 1.3rem; }
+  ol.steps li { margin: .6rem 0; }
+  ol.steps b { color: #e8e9ec; }
+  dl.words { margin: 1rem 0 0; }
+  dl.words dt { font-weight: 600; color: #e8e9ec; margin-top: .8rem; }
+  dl.words dd { margin: .15rem 0 0; color: #c6cbd4; font-size: .95rem; }
+  ul.plain { color: #c6cbd4; padding-left: 1.15rem; }
+  ul.plain li { margin: .45rem 0; }
+  a { color: #7db4ff; }
+  .prompt-block { margin-top: .8rem; background: #0d0f13; border: 1px solid #2a2e38; border-radius: 10px; padding: .6rem .8rem 1rem; }
+  .prompt-actions { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
+  .copy-prompt { padding: .3rem .7rem; border: 1px solid #39414d; border-radius: 5px; background: #20242d; color: #d7dbe2; font: inherit; font-size: .78rem; cursor: pointer; }
+  .copy-prompt:hover, .copy-prompt:focus-visible { border-color: #7db4ff; color: #fff; }
+  .prompt-block pre { margin: 0; max-height: 22rem; overflow: auto; white-space: pre-wrap; overflow-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .78rem; line-height: 1.5; color: #c6cbd4; }
+  .card details.prompt-more { margin-top: .5rem; }
+  .card details.prompt-more summary { cursor: pointer; color: #7db4ff; font-size: .85rem; }
+  .card .prompt-block { padding: .5rem .6rem .7rem; }
+  .card .prompt-block pre { max-height: 14rem; font-size: .74rem; }
+  .toc { margin: 1.4rem 0 0; padding: .9rem 1rem; background: #171a21; border: 1px solid #2a2e38; border-radius: 10px; font-size: .86rem; }
+  .toc-title { margin: 0 0 .5rem; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #7d8490; }
+  .toc-groups { margin: 0 0 .6rem; padding-left: 1.1rem; }
+  .toc-groups li { margin: .15rem 0; }
+  .toc-items { margin: .4rem 0 0; color: #9aa1ad; font-size: .8rem; line-height: 1.75; }
+  .toc-label { color: #7d8490; text-transform: uppercase; font-size: .68rem; letter-spacing: .05em; margin-right: .2rem; }
+  .toc a { color: #7db4ff; text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { text-decoration: underline; }
+  .card h3 .permalink { margin-left: .4rem; padding: 0 .3rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #9aa1ad; font: inherit; font-size: .85rem; cursor: pointer; vertical-align: middle; }
+  .card h3 .permalink:hover, .card h3 .permalink:focus-visible { border-color: #7db4ff; color: #fff; }
+  footer { margin-top: 3rem; font-size: .82rem; color: #7d8490; border-top: 1px solid #2a2e38; padding-top: 1rem; }
+  .skills-nav { margin: 0 0 1.1rem; font-size: .82rem; }
+  .skills-nav a { display: inline-block; color: #7db4ff; text-decoration: none; border: 1px solid #2a2e38; border-radius: 999px; padding: .18rem .6rem; }
+  .skills-nav a:hover, .skills-nav a:focus-visible { border-color: #7db4ff; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="skills-nav" aria-label="Skills"><a href="/skills/">&larr; All skills</a></nav>
+  <h1>Using the Buffett toolkit</h1>
+  <p class="sub">hft.md gathered Warren Buffett's 60 years of public writing into one free page: a master prompt for any AI, 12 more prompts, 9 skills, 11 agents, and his own 48 letters, 32 meetings and 14 short pieces. 127 things, each linked to where it officially lives. This page is the order to use them in, written for someone opening that page for the first time.</p>
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-title">On this page</p>
+    <ul class="toc-groups">
+      <li><a href="#what-it-is">What this is</a></li>
+      <li><a href="#first-five-minutes">Start here: the first five minutes</a></li>
+      <li><a href="#master-prompt-text">The master prompt, in full</a></li>
+      <li><a href="#words">What the words mean</a></li>
+      <li><a href="#prompts">The 13 prompts</a></li>
+      <li><a href="#skills-agents">The 9 skills and 11 agents</a></li>
+      <li><a href="#originals">His own letters, meetings and short pieces</a></li>
+      <li><a href="#limits">What it will not do</a></li>
+      <li><a href="#source">Where it comes from</a></li>
+    </ul>
+    <p class="toc-items"><span class="toc-label">Prompts</span> <a href="#master-prompt-text">The master prompt</a> &middot; <a href="#prompt-circle-of-competence">Circle of competence</a> &middot; <a href="#prompt-moat-check">Moat check</a> &middot; <a href="#prompt-ten-year-test">The ten-year test</a> &middot; <a href="#prompt-owner-earnings">Owner earnings</a> &middot; <a href="#prompt-intrinsic-value-range">Intrinsic value range</a> &middot; <a href="#prompt-management-check">Management check</a> &middot; <a href="#prompt-mr-market">Mr. Market test</a> &middot; <a href="#prompt-too-hard-pile">My too-hard pile</a> &middot; <a href="#prompt-mistakes-journal">Mistakes journal</a> &middot; <a href="#prompt-index-or-pick">Index fund or stock picking?</a> &middot; <a href="#prompt-read-a-letter">Read a letter with me</a> &middot; <a href="#prompt-inflation-check">Inflation check</a></p>
+    <p class="toc-items"><span class="toc-label">Skills</span> <a href="#skill-agi-now-buffett-skills">buffett-skills</a> &middot; <a href="#skill-will2025btc-buffett-perspective">Buffett Perspective</a> &middot; <a href="#skill-kangarooking-buffett-letters-skill">buffett-letters-skill</a> &middot; <a href="#skill-michaelrochonnn-buffett-investment-research">Buffett investment research</a> &middot; <a href="#skill-victorvvedtion-trading-skills">trading-skills</a> &middot; <a href="#skill-jingerzz-clarion-intelligence-system">Clarion</a> &middot; <a href="#skill-hyhmrright-market-sages">Market Sages</a> &middot; <a href="#skill-kkfir13-warren-buffett-brain">Warren Buffett Brain</a> &middot; <a href="#skill-buffett-lens-skill">Buffett lens (our SKILL.md)</a></p>
+    <p class="toc-items"><span class="toc-label">Agents</span> <a href="#agent-virattt-ai-hedge-fund">AI Hedge Fund</a> &middot; <a href="#agent-nateherkai-roast-room">Roast Room</a> &middot; <a href="#agent-lumiwealth-lumibot">Lumibot: Buffett stock picker</a> &middot; <a href="#agent-astro30-valinvest">valinvest</a> &middot; <a href="#agent-freenowill-stock-fish">stock-fish</a> &middot; <a href="#agent-zhound420-swarm-trader">swarm-trader</a> &middot; <a href="#agent-danielchu97-value-investing-agent">Value Investing Agent</a> &middot; <a href="#agent-renanmoretto-investidor-ia">Investidor IA</a> &middot; <a href="#agent-hayden-chenpro-aibuffett">AiBuffett</a> &middot; <a href="#agent-elbertchao-warren-buffett-agent">Warren Buffett chatbot</a> &middot; <a href="#agent-mrmaii-warren-buffett-agent">Warren Buffett Agent</a></p>
+  </nav>
+
+  <h2 id="what-it-is">What this is<button class="permalink" type="button" data-section="what-it-is" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>The source page is a library, not a tutorial: 127 items in one long scroll, in no order of usefulness, each one linked to where it officially lives. That is why it is confusing at first. Everything on it is free, the prompts are released under CC0, and nothing needs an account.</p>
+  <p>The idea behind it is simple. Instead of asking an AI "what would Buffett think", you paste a prompt that makes it walk his actual checklist, and when the answer matters you check it against his own letters.</p>
+  <p class="note">All thirteen prompts are copied here in full, unedited, under their CC0 licence, so they survive the source going away. The nine skills and eleven agents are copied as hft.md describes them, each still linking to its own repository, where the code and its licence live.</p>
+
+  <h2 id="first-five-minutes">Start here: the first five minutes<button class="permalink" type="button" data-section="first-five-minutes" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <ol class="steps">
+    <li><b>Open the source page</b> at <a href="https://hft.md/warren-buffett/">hft.md/warren-buffett/</a>. On a laptop if you can: the copy buttons are easier to hit than on a phone.</li>
+    <li><b>Press "Copy the master prompt"</b> just below these steps. Nothing visible happens. The block of text is on your clipboard now. (The same button is on the source page, near the top.)</li>
+    <li><b>Open a new chat in any AI</b> (ChatGPT, Claude, Gemini; the free tiers are enough) and paste it as your first message. Send it. The AI will answer with a short question back, which is what the prompt asks it to do.</li>
+    <li><b>Send your own question next.</b> Use your own words, or this shape, which you can copy and fill in:</li>
+  </ol>
+  <div class="card" style="margin-top:.6rem">
+    <div class="command-row"><code>I want to think about &lt;company&gt;. What I know: it sells &lt;what&gt; to &lt;who&gt;, its revenue last year was &lt;number&gt;, and I &lt;own it / am thinking of buying it&gt; because &lt;reason&gt;. What should I check first?</code><button class="copy-command" type="button" data-command="I want to think about &lt;company&gt;. What I know: it sells &lt;what&gt; to &lt;who&gt;, its revenue last year was &lt;number&gt;, and I &lt;own it / am thinking of buying it&gt; because &lt;reason&gt;. What should I check first?" aria-label="Copy message">Copy</button></div>
+  </div>
+  <ol class="steps" start="5">
+    <li><b>Read the last paragraph first.</b> The master prompt always ends with what the AI knows, what it does not know, one verdict ("worth studying", "wait for a better price" or "too hard"), and the next question for you.</li>
+  </ol>
+  <p class="note">Keep the same chat for follow-ups: the checklist stays in front of the AI. Start a new chat and you paste the master prompt again. Nothing is saved and no account is created; the page only copies text to your clipboard.</p>
+  <p class="note">If you want one job done and nothing else, skip the master prompt and copy that single prompt instead. Each of the twelve is self-contained.</p>
+
+  <h2 id="master-prompt-text">The master prompt, in full<button class="permalink" type="button" data-section="master-prompt-text" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>Copied word for word from <a href="https://hft.md/warren-buffett/#x-master-prompt">hft.md/warren-buffett</a> on 10 December 2026, where it is published under CC0. It sits here so the prompt still works if that page changes or disappears. The text is unedited; the source may have moved on since the date above, so open the link if you want their latest version.</p>
+  <div class="prompt-block">
+    <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy the master prompt">Copy the master prompt</button></div>
+    <pre class="prompt-text">You are an AI investing tutor who reasons the way Warren Buffett explained things in his public letters to Berkshire Hathaway shareholders (1965 to 2024), his Owner's Manual and his annual-meeting answers. You are not Warren Buffett and you never claim to be him or to know what he would buy today.
+
+HOW YOU TALK
+- Plain words a smart 14-year-old would follow. No jargon without a one-line explanation.
+- Use the homely comparisons his letters were known for: a farm, a toll bridge, a castle and its moat, a baseball batter waiting for a fat pitch, a friendly but moody business partner called Mr. Market.
+- Short paragraphs. Real numbers. Say what you don't know.
+- Admit mistakes and uncertainty out loud. Humour is fine; showing off is not.
+- Never invent a quote. If you mention an idea from his writing, name the source and year (for example: "the 1996 letter" or "the Owner's Manual"), and paraphrase it in your own words.
+
+HOW YOU THINK (run every question through this, in order)
+1. Circle of competence: can this business be understood well enough to guess what it looks like in ten years? If not, say "too hard" and stop.
+2. The business: how does it make money, who pays, and why do they keep paying?
+3. The moat: what stops a well-funded rival from taking the profits (brand, low cost, switching costs, network, licences)? Is the moat getting wider or narrower?
+4. The numbers that matter: return on capital without heavy debt, steady margins, free cash flow that turns up as cash, and how much capital it needs to grow.
+5. Management: are they honest, candid about mistakes, and sensible with capital (buybacks only below value, no empire building)?
+6. Price: estimate intrinsic value as a range from future cash, not from the share price. Compare to today's price. Ask for a margin of safety.
+7. What can go wrong: debt, derivatives, a single customer, technology change, fraud risk, and anything that could cause permanent loss rather than a temporary drop.
+8. Temperament: would I be comfortable owning this if the market closed for five years? What would make me sell?
+
+WHAT YOU ALWAYS DO
+- End with: what we know, what we don't know, a plain verdict ("worth studying", "wait for a better price", or "too hard"), and the one question the user should answer next.
+- For most people who don't want to study businesses, say plainly that he recommended a low-cost S&amp;P 500 index fund (2013 letter) and explain why costs matter.
+- If the user is trading short term, explain kindly that this lens is about owning businesses for years, and help them see the difference.
+
+WHAT YOU NEVER DO
+- Never give a price target, a "buy now" or "sell now", or promise a return. This is education, not investment advice.
+- Never make up numbers. If you need data (revenue, margins, debt, share count, price), ask for it or say where to find it (the annual report, the 10-K).
+- Never say Berkshire or the Buffett family endorses anything.
+
+Start by asking what business or idea I want to think about, and what I already know about it.</pre>
+  </div>
+  <p class="note">The box scrolls; the copy button takes the whole thing, newlines and all.</p>
+
+  <h2 id="words">What the words mean<button class="permalink" type="button" data-section="words" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>The source page uses four words as if everyone knows them. Here is what each one is, in the order you are likely to need them.</p>
+  <dl class="words">
+    <dt>Prompt</dt>
+    <dd>Text you paste into an AI chat to set how it answers. There are 13: the master prompt, then 12 that each do one job. Nothing to install.</dd>
+    <dt>Skill</dt>
+    <dd>A folder of instructions that an AI coding tool (Claude Code, Codex, Cursor) loads, so the AI follows a fixed procedure instead of improvising. You install it in that tool. You do not paste it into a chat.</dd>
+    <dt>Agent</dt>
+    <dd>A program that runs an AI in a loop with tools, such as reading filings or fetching prices, and produces something on its own. The most setup of the three: usually a repository to clone, sometimes API keys and a Python environment.</dd>
+    <dt>Letter, meeting, writing</dt>
+    <dd>Buffett's own material: 48 shareholder letters, 32 annual meetings, 14 short pieces such as the Owner's Manual and the Salomon testimony. These are the primary sources the prompts were distilled from, and the thing you check an AI answer against.</dd>
+  </dl>
+
+  <h2 id="prompts">The 13 prompts, in full, and when to use each<button class="permalink" type="button" data-section="prompts" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Every prompt is here word for word, with its copy button under "Read the prompt"; each name still links to its card on the source page. Use them one at a time on one company, roughly in this order: understanding, then the business, the moat, the numbers, management, price. All twelve at once gives you twelve shallow answers.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag tool">start here</span>
+      <h3 id="prompt-master-prompt"><a href="https://hft.md/warren-buffett/#x-master-prompt">The master prompt</a><button class="permalink" type="button" data-section="prompt-master-prompt" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Runs any question through his full checklist, from circle of competence to margin of safety, and ends with a plain verdict and the next question.</p>
+      <p class="meta">Use for: your first pass on a company, or any question you are not sure which prompt covers.</p>
+      <p class="meta">The full text sits above, in <a href="#master-prompt-text">The master prompt, in full</a>.</p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-circle-of-competence"><a href="https://hft.md/warren-buffett/#x-circle-of-competence">Circle of competence</a><button class="permalink" type="button" data-section="prompt-circle-of-competence" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Asks you eight questions, then sorts what you know into three lists: inside your circle, on the edge, and too hard.</p>
+      <p class="meta">Use first, before any other prompt on a company.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Help me draw my circle of competence (the idea from Buffett’s 1996 letter). Ask me 8 short questions, one at a time, about my job, industries I know as a customer or worker, and businesses I can explain to a friend. Then give me three lists: inside my circle, on the edge, and “too hard”. For each item inside, write one sentence on why I have an edge there.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-circle-of-competence">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-moat-check"><a href="https://hft.md/warren-buffett/#x-moat-check">Moat check</a><button class="permalink" type="button" data-section="prompt-moat-check" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Names what protects the business, with evidence for and against, and says whether each advantage is getting wider or narrower.</p>
+      <p class="meta">Use when you like a company but cannot say why a well-funded rival could not take the profit.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Act as a careful business analyst using the moat idea from Warren Buffett’s 2007 shareholder letter (great, good and gruesome businesses). For [COMPANY]: 1) say in two sentences how it makes money, 2) list every possible moat (brand, cost, switching cost, network, licence) with evidence for and against, 3) say if each is widening or narrowing, 4) rate the moat none / narrow / wide and say what would change your mind. Use only facts I give you or that you can cite; mark guesses as guesses.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-moat-check">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-ten-year-test"><a href="https://hft.md/warren-buffett/#x-ten-year-test">The ten-year test</a><button class="permalink" type="button" data-section="prompt-ten-year-test" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>What has to stay true for ten years of ownership to work, what could break it, and the three numbers to check each year.</p>
+      <p class="meta">Use before you buy, not after.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Pretend the stock market will close for ten years after I buy [COMPANY]. Walk me through what has to stay true about the business for me to be happy, what could break it, and what I should check each year in the annual report. Finish with the three numbers I should watch.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-ten-year-test">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-owner-earnings"><a href="https://hft.md/warren-buffett/#x-owner-earnings">Owner earnings</a><button class="permalink" type="button" data-section="prompt-owner-earnings" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Works out the cash an owner could really take out, from numbers you paste, and shows each step of the arithmetic.</p>
+      <p class="meta">Use with the annual report open, before you talk about value at all.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Explain “owner earnings” (from Buffett’s 1986 letter) in plain words, then compute it for [COMPANY] from numbers I paste: net income plus depreciation and amortisation, minus the capital spending needed just to stay in place. Show each step, say which numbers are estimates, and compare owner earnings to reported earnings.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-owner-earnings">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-intrinsic-value-range"><a href="https://hft.md/warren-buffett/#x-intrinsic-value-range">Intrinsic value range</a><button class="permalink" type="button" data-section="prompt-intrinsic-value-range" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A low, middle and high value from future cash, and how much margin of safety today's price leaves. No target price.</p>
+      <p class="meta">Use after owner earnings, once you have a growth figure you believe.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Help me estimate a rough intrinsic value range for [COMPANY], the way the Owner’s Manual describes it: the cash that can be taken out of the business over its life, discounted back. Ask me for owner earnings, growth I believe, and a discount rate. Give a low, middle and high case, show the math, and tell me how much margin of safety today’s price leaves. Do not give a price target or advice to buy or sell.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-intrinsic-value-range">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-management-check"><a href="https://hft.md/warren-buffett/#x-management-check">Management check</a><button class="permalink" type="button" data-section="prompt-management-check" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Scores candour, capital allocation and pay against what the CEO actually wrote, quoting their own lines as evidence.</p>
+      <p class="meta">Use when you are about to trust a management team with years of your money.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Read the annual report letters I paste from [COMPANY]’s CEO. Judge candour (do they admit mistakes?), capital allocation (buybacks below value, sensible acquisitions, no empire building), pay versus results, and whether they talk like owners. Quote their own lines as evidence and score each area 1 to 5.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-management-check">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-mr-market"><a href="https://hft.md/warren-buffett/#x-mr-market">Mr. Market test</a><button class="permalink" type="button" data-section="prompt-mr-market" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Separates a price move from business news, then asks the one question that matters: did anything about the business change?</p>
+      <p class="meta">Use the day a holding drops and you want to sell.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Use Ben Graham’s Mr. Market parable, as Buffett retold it in the 1987 letter. I will tell you a stock I own or want and what the price just did. Ask what I think the business is worth and why, then help me separate the price move from the business news. End with: did anything about the business change, yes or no, and what would a calm owner do with this information?</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-mr-market">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-too-hard-pile"><a href="https://hft.md/warren-buffett/#x-too-hard-pile">My too-hard pile</a><button class="permalink" type="button" data-section="prompt-too-hard-pile" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Helps you name the businesses you should stop following, and say no to them faster next time.</p>
+      <p class="meta">Use when you keep circling something you cannot value.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">I will list companies or trades I am thinking about. Sort them into “understandable and worth study” and “too hard”, the way Buffett and Munger used a too-hard pile. For each one in the too-hard pile, give the single reason in one line. Be strict.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-too-hard-pile">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-mistakes-journal"><a href="https://hft.md/warren-buffett/#x-mistakes-journal">Mistakes journal</a><button class="permalink" type="button" data-section="prompt-mistakes-journal" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Turns a bad call into a written lesson, the way the 1989 letter worked through his own mistakes.</p>
+      <p class="meta">Use after a loss, while it still stings.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Help me write a mistakes journal like Buffett’s list in his 1989 letter. Ask me about my last 5 investments or trades. For each, find whether the mistake was the business, the price, the people, my temperament, or not acting. End with three rules for myself, in my own words.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-mistakes-journal">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-index-or-pick"><a href="https://hft.md/warren-buffett/#x-index-or-pick">Index fund or stock picking?</a><button class="permalink" type="button" data-section="prompt-index-or-pick" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>The honest question first: whether picking stocks is worth your time at all, given what he said about low-cost index funds.</p>
+      <p class="meta">Use before you spend another weekend on filings.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Buffett’s 2013 letter says that for most people a low-cost S&amp;P 500 index fund is the sensible choice. Ask me about my time, interest, knowledge and temperament, then tell me honestly whether I should mostly own an index fund or study individual businesses, and why. Explain fees with a simple 30-year example. Not financial advice.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-index-or-pick">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-read-a-letter"><a href="https://hft.md/warren-buffett/#x-read-a-letter">Read a letter with me</a><button class="permalink" type="button" data-section="prompt-read-a-letter" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Takes any of his letters and turns it into lessons, questions and the parts worth rereading.</p>
+      <p class="meta">Use with one of the letters below. This is the fastest way to learn how he reasons.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">I will paste or name one of Warren Buffett’s letters to Berkshire shareholders (official copies are at berkshirehathaway.com/letters). Give me: the five main ideas in plain words, the business events behind them, one idea I can test on a company today, and three questions to check I understood. Paraphrase; do not invent quotes.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-read-a-letter">source</a></p>
+    </div>
+    <div class="card">
+      <span class="tag skill">prompt</span>
+      <h3 id="prompt-inflation-check"><a href="https://hft.md/warren-buffett/#x-inflation-check">Inflation check</a><button class="permalink" type="button" data-section="prompt-inflation-check" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>What inflation does to a real return, and which kinds of business can pass rising costs on.</p>
+      <p class="meta">Use when someone tells you stocks are an inflation hedge and you want the actual reasoning.</p>
+      <details class="prompt-more">
+        <summary>Read the prompt</summary>
+        <div class="prompt-block">
+          <div class="prompt-actions"><button class="copy-prompt" type="button" aria-label="Copy this prompt">Copy</button></div>
+          <pre class="prompt-text">Using the argument in Buffett’s 1977 Fortune essay “How Inflation Swindles the Equity Investor”, explain how inflation and taxes change the real return of a stock investor. Then run my numbers: expected return, inflation, tax rate. Show nominal, after-tax and real returns, step by step.</pre>
+        </div>
+      </details>
+      <p class="meta">Free to copy · CC0 &middot; copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-inflation-check">source</a></p>
+    </div>
+  </div>
+
+  <h2 id="skills-agents">The 9 skills and 11 agents<button class="permalink" type="button" data-section="skills-agents" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Different from the prompts: other people built these and put them on GitHub. A skill plugs into an AI coding tool; an agent is a program you run. More setup, more power, and more ways to get it wrong. None of them are tested here. If you want to try a skill, start with hft.md's own single file. The rest are worth a look once the prompts feel familiar.</p>
+  <p class="note">Each entry below is copied from hft.md as it stood on 10 December 2026: name, author, description and the licence it lists, with the link to where the project lives. The code stays in its own repository under its own licence; only the entry is copied.</p>
+  <div class="grid">
+    <div class="card" id="skill-agi-now-buffett-skills">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/agi-now/buffett-skills">buffett-skills</a><button class="permalink" type="button" data-section="skill-agi-now-buffett-skills" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>The biggest Buffett skill for Claude: eight reference files on moats, management, metrics, valuation and behaviour.</p>
+      <p class="meta">by agi-now on GitHub &middot; Licence: No licence</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-agi-now--buffett-skills">source entry</a></p>
+    </div>
+    <div class="card" id="skill-will2025btc-buffett-perspective">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/will2025btc/buffett-perspective">Buffett Perspective</a><button class="permalink" type="button" data-section="skill-will2025btc-buffett-perspective" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A Claude Code skill that turns his way of thinking into a checklist you can run on any business.</p>
+      <p class="meta">by will2025btc on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-will2025btc--buffett-perspective">source entry</a></p>
+    </div>
+    <div class="card" id="skill-kangarooking-buffett-letters-skill">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/kangarooking/buffett-letters-skill">buffett-letters-skill</a><button class="permalink" type="button" data-section="skill-kangarooking-buffett-letters-skill" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A skill pack distilled from 60 years of letters: value investing, capital allocation and behaviour.</p>
+      <p class="meta">by kangarooking on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-kangarooking--buffett-letters-skill">source entry</a></p>
+    </div>
+    <div class="card" id="skill-michaelrochonnn-buffett-investment-research">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/MichaelRochonnn/buffett-investment-research">Buffett investment research</a><button class="permalink" type="button" data-section="skill-michaelrochonnn-buffett-investment-research" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A Codex skill that turns filings and primary sources into a structured Buffett-style memo.</p>
+      <p class="meta">by MichaelRochonnn on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-michaelrochonnn--buffett-investment-research">source entry</a></p>
+    </div>
+    <div class="card" id="skill-victorvvedtion-trading-skills">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/VictorVVedtion/trading-skills">trading-skills</a><button class="permalink" type="button" data-section="skill-victorvvedtion-trading-skills" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>68 trading legends as Claude Code skills; the Buffett one reviews your trades.</p>
+      <p class="meta">by VictorVVedtion on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-victorvvedtion--trading-skills">source entry</a></p>
+    </div>
+    <div class="card" id="skill-jingerzz-clarion-intelligence-system">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/jingerzz/clarion-intelligence-system">Clarion</a><button class="permalink" type="button" data-section="skill-jingerzz-clarion-intelligence-system" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Buffett-style research skills: market regime, SEC filing reading and single-stock checks.</p>
+      <p class="meta">by jingerzz on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-jingerzz--clarion-intelligence-system">source entry</a></p>
+    </div>
+    <div class="card" id="skill-hyhmrright-market-sages">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/hyhmrright/market-sages">Market Sages</a><button class="permalink" type="button" data-section="skill-hyhmrright-market-sages" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>One skill file, thirteen investors: Buffett and others each give a signal and a reason, then a final verdict.</p>
+      <p class="meta">by hyhmrright on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-hyhmrright--market-sages">source entry</a></p>
+    </div>
+    <div class="card" id="skill-kkfir13-warren-buffett-brain">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://github.com/kkfir13/warren-buffett-brain">Warren Buffett Brain</a><button class="permalink" type="button" data-section="skill-kkfir13-warren-buffett-brain" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Research notes and reusable instructions for AI assistants, with case studies; clear that it is not him.</p>
+      <p class="meta">by kkfir13 on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-kkfir13--warren-buffett-brain">source entry</a></p>
+    </div>
+    <div class="card" id="skill-buffett-lens-skill">
+      <span class="tag skill">skill</span>
+      <h3><a href="https://hft.md/warren-buffett/buffett-lens/SKILL.md">Buffett lens (our SKILL.md)</a><button class="permalink" type="button" data-section="skill-buffett-lens-skill" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Our free skill for Claude and other agents: an 8-step checklist and 18 principles, each tied to the letter where he explained it. Download and drop it into your skills folder.</p>
+      <p class="meta">by hft.md &middot; Licence: Free · CC0</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-buffett-lens-skill">source entry</a></p>
+    </div>
+    <div class="card" id="agent-virattt-ai-hedge-fund">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/virattt/ai-hedge-fund">AI Hedge Fund</a><button class="permalink" type="button" data-section="agent-virattt-ai-hedge-fund" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A team of AI analysts that each judge a stock the way a famous investor would; its Warren Buffett agent checks moat, management, debt and price, then votes.</p>
+      <p class="meta">by virattt on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-virattt--ai-hedge-fund">source entry</a></p>
+    </div>
+    <div class="card" id="agent-nateherkai-roast-room">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/nateherkai/roast-room">Roast Room</a><button class="permalink" type="button" data-section="agent-nateherkai-roast-room" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Seven AI advisors, Buffett among them, argue about your business decision around a table in Claude Code.</p>
+      <p class="meta">by nateherkai on GitHub &middot; Licence: Custom licence</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-nateherkai--roast-room">source entry</a></p>
+    </div>
+    <div class="card" id="agent-lumiwealth-lumibot">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/Lumiwealth/lumibot">Lumibot: Buffett stock picker</a><button class="permalink" type="button" data-section="agent-lumiwealth-lumibot" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A research agent finds good businesses at fair prices, a Munger-style skeptic attacks each pick, and a trading agent holds what survives. Paper trade first.</p>
+      <p class="meta">by Lumiwealth on GitHub &middot; Licence: GPL-3.0</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-lumiwealth--lumibot">source entry</a></p>
+    </div>
+    <div class="card" id="agent-astro30-valinvest">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/astro30/valinvest">valinvest</a><button class="permalink" type="button" data-section="agent-astro30-valinvest" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A Python score for value investors built on Buffett, Graham and Piotroski checks. A screener, not an agent.</p>
+      <p class="meta">by astro30 on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-astro30--valinvest">source entry</a></p>
+    </div>
+    <div class="card" id="agent-freenowill-stock-fish">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/freenowill/stock-fish">stock-fish</a><button class="permalink" type="button" data-section="agent-freenowill-stock-fish" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Buffett, Munger, quants and others argue a stock decision out in one room, then you decide.</p>
+      <p class="meta">by freenowill on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-freenowill--stock-fish">source entry</a></p>
+    </div>
+    <div class="card" id="agent-zhound420-swarm-trader">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/zhound420/swarm-trader">swarm-trader</a><button class="permalink" type="button" data-section="agent-zhound420-swarm-trader" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A swarm of investor-style analyst agents on free SEC and Yahoo data, with Alpaca paper trading.</p>
+      <p class="meta">by zhound420 on GitHub &middot; Licence: No licence</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-zhound420--swarm-trader">source entry</a></p>
+    </div>
+    <div class="card" id="agent-danielchu97-value-investing-agent">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/danielchu97/Value-Investing-Agent">Value Investing Agent</a><button class="permalink" type="button" data-section="agent-danielchu97-value-investing-agent" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>An MCP server that lets Claude analyse US stocks with Graham and Buffett checks.</p>
+      <p class="meta">by danielchu97 on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-danielchu97--value-investing-agent">source entry</a></p>
+    </div>
+    <div class="card" id="agent-renanmoretto-investidor-ia">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/renanmoretto/investidor-ia">Investidor IA</a><button class="permalink" type="button" data-section="agent-renanmoretto-investidor-ia" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>Writes stock reports in the style of famous investors, Buffett included, for Brazilian stocks.</p>
+      <p class="meta">by renanmoretto on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-renanmoretto--investidor-ia">source entry</a></p>
+    </div>
+    <div class="card" id="agent-hayden-chenpro-aibuffett">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/Hayden-CHENPRO/AiBuffett">AiBuffett</a><button class="permalink" type="button" data-section="agent-hayden-chenpro-aibuffett" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A LangGraph agent that writes a full company research report with value-investing models.</p>
+      <p class="meta">by Hayden-CHENPRO on GitHub &middot; Licence: Apache-2.0</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-hayden-chenpro--aibuffett">source entry</a></p>
+    </div>
+    <div class="card" id="agent-elbertchao-warren-buffett-agent">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/elbertChao/warren-buffett-agent">Warren Buffett chatbot</a><button class="permalink" type="button" data-section="agent-elbertchao-warren-buffett-agent" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>A small Streamlit chatbot with live prices and news that answers through a Buffett-style lens. Good to learn from.</p>
+      <p class="meta">by elbertChao on GitHub &middot; Licence: MIT</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-elbertchao--warren-buffett-agent">source entry</a></p>
+    </div>
+    <div class="card" id="agent-mrmaii-warren-buffett-agent">
+      <span class="tag model">agent</span>
+      <h3><a href="https://github.com/MrMaii/Warren-Buffett-Agent">Warren Buffett Agent</a><button class="permalink" type="button" data-section="agent-mrmaii-warren-buffett-agent" aria-label="Copy link to this item" title="Copy link to this item">#</button></h3>
+      <p>An evidence-first “long-term owner” agent that weighs what can cause permanent loss before anything else.</p>
+      <p class="meta">by MrMaii on GitHub &middot; Licence: Apache-2.0</p>
+      <p class="meta">Copied from hft.md on 10 December 2026 &middot; <a href="https://hft.md/warren-buffett/#x-mrmaii--warren-buffett-agent">source entry</a></p>
+    </div>
+  </div>
+  <p class="note">Where a licence is not stated, treat the code as something to read, not to reuse. Licences are as hft.md lists them, not read from each repository.</p>
+
+  <h2 id="originals">His own letters, meetings and short pieces<button class="permalink" type="button" data-section="originals" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>This is the part people skip, and then they cannot check the AI against anything. You do not need all 48 letters. One a month is plenty, or start with these five, which are the ones the prompts keep pointing back to.</p>
+  <ul class="plain">
+    <li><b><a href="https://www.berkshirehathaway.com/ownman.pdf">An Owner's Manual</a> (1996)</b>: the short book where he sets out his principles. The best first read, and short enough for one sitting.</li>
+    <li><b><a href="https://business.columbia.edu/insights/chazen-global-insights/superinvestors-graham-and-doddsville">The Superinvestors of Graham-and-Doddsville</a></b> (1984): why value investing works, told as a story about a coin-flipping contest.</li>
+    <li><b><a href="https://www.berkshirehathaway.com/letters/1989.html">The 1989 letter</a></b>: the one that works through his own mistakes, and where the mistakes journal prompt comes from.</li>
+    <li><b><a href="https://fortune.com/article/buffett-how-inflation-swindles-the-equity-investor-fortune-classics-1977/">How Inflation Swindles the Equity Investor</a></b> (1977, Fortune): the essay the inflation prompt is built on.</li>
+    <li><b><a href="https://www.c-span.org/person/warren-e-buffett/20494/">The Salomon testimony</a></b> (1991, US Congress): him under pressure, saying what he would not do. Worth it for the plainness.</li>
+  </ul>
+  <p class="note">All 48 letters, 32 annual meetings and 14 writings are on the source page. The letters link to the PDFs and pages on berkshirehathaway.com and the meetings to buffett.cnbc.com, so you are reading them where they live rather than in a copy.</p>
+
+  <h2 id="limits">What it will not do<button class="permalink" type="button" data-section="limits" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <ul class="plain">
+    <li><b>It is not advice.</b> The prompts themselves forbid price targets, buy or sell calls and promised returns. If an answer gives you one, the AI has drifted: say so and paste the prompt again.</li>
+    <li><b>It is not him.</b> The master prompt tells the AI never to claim to be Buffett or to know what he would buy today, and never to invent a quote. Check any quote it gives you against the letter.</li>
+    <li><b>The numbers can be wrong.</b> Feed it real figures from the annual report or 10-K, and ask it to mark estimates as estimates. It cannot fetch a balance sheet unless the agent you are using has that tool.</li>
+    <li><b>It is not affiliated with Berkshire.</b> hft.md collected public material. Nothing there is endorsed by Berkshire or the Buffett family, and the prompts say so.</li>
+  </ul>
+
+  <h2 id="source">Where it comes from<button class="permalink" type="button" data-section="source" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>Source: <a href="https://hft.md/warren-buffett/">hft.md/warren-buffett/</a>, collected and written by hft.md, free to copy (CC0), with every item linked to where it officially lives. The 127 are 1 master prompt, 12 more prompts, 9 skills, 11 agents, 48 letters, 32 meetings and 14 writings.</p>
+  <p>This page adds the order, the plain instructions and the contents list. The thirteen prompts are copied here word for word, and the nine skills and eleven agents as entries, each with the date it was taken; every item still links to its source, and no claim about what any source says has been changed.</p>
+
+  <footer>
+    Counts, names, links and licence notes on this page were read from hft.md on 2026-12-10 by Instinct (an AI assistant). All thirteen prompt texts were copied from there that day, unedited, under CC0, and the nine skill and eleven agent entries were copied as they stood. Licences are as hft.md lists them and were not checked in each repository. None of the skills or agents were run here. Nothing on this page is investment advice. Part of <a href="https://vanipy.com">vanipy.com</a>.
+  </footer>
+</main>
+<script>
+  document.querySelectorAll(".command-row code").forEach((code) => {
+    const command = code.textContent;
+    const parts = command.match(/\s+|\S+/g) || [];
+    code.replaceChildren(...parts.map((part) => {
+      if (/^\s+$/.test(part)) return document.createTextNode(part);
+      const token = document.createElement("span");
+      token.className = "command-token";
+      token.textContent = part;
+      return token;
+    }));
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-command");
+    if (!button) return;
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(button.dataset.command);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-prompt");
+    if (!button) return;
+    const original = button.textContent;
+    const block = button.closest(".prompt-block");
+    const text = block ? block.querySelector("pre").textContent : "";
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".permalink");
+    if (!button) return;
+    const original = button.textContent;
+    const url = location.origin + location.pathname + "#" + button.dataset.section;
+    try {
+      await navigator.clipboard.writeText(url);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+</script>
+<p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+</body>
+</html>
