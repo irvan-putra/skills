@@ -1,0 +1,106 @@
+name: Deploy pull request previews
+
+# GitHub Pages allows one deployment per repository, so a preview lives in a subfolder of the
+# same site: /skills/pr-preview/pr-N/. Every run rebuilds the site from main and lays each open
+# pull request's tree over it, so previews of several PRs coexist and closing one removes only
+# its own folder. It shares the "pages" concurrency group with pages.yml, so the two never
+# interleave and the base is always the newest main.
+#
+# This is not rossjrw/pr-preview-action: that action deploys previews by committing them to a
+# branch, which needs Pages set to "Deploy from branch". This repo deploys from an artifact with
+# actions/deploy-pages, and the action's README says the "GitHub Actions" source does not work
+# with it.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Lay every open preview over the main site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+          git fetch --no-tags origin '+refs/pull/*/head:refs/remotes/origin/pr/*'
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | "\(.number) \(.head.repo.full_name) \(.head.ref)"' > "$RUNNER_TEMP/open-prs.txt"
+          while read -r number head_repo head_ref; do
+            if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
+              echo "pr-${number}: from ${head_repo}, skipped (a fork's preview would need its own token)"
+              continue
+            fi
+            if ! git cat-file -e "origin/pr/${number}^{commit}" 2>/dev/null; then
+              echo "pr-${number}: no head commit fetched, skipped"
+              continue
+            fi
+            git worktree add --detach "worktree-${number}" "origin/pr/${number}" > /dev/null
+            mkdir -p "_site/pr-preview/pr-${number}"
+            rsync -a --exclude '.git' --exclude '.github' --exclude '_site' \
+              "worktree-${number}/" "_site/pr-preview/pr-${number}/"
+            echo "pr-${number}: laid over the site from ${head_ref}"
+            git worktree remove --force "worktree-${number}"
+          done < "$RUNNER_TEMP/open-prs.txt"
+          rm -f "$RUNNER_TEMP/open-prs.txt"
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Point the pull request at its preview
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          marker='<!-- skills-pr-preview -->'
+          root="${PAGE_URL}pr-preview/pr-${PR}/"
+          body=$(printf '%s\n' "$marker" "Preview of this pull request: ${root}" "")
+          changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/${PR}/files?per_page=100" \
+            --jq '.[].filename' | grep -E '\.html$' | head -n 5 || true)
+          if [ -n "$changed" ]; then
+            body="${body}Changed pages:"$'\n'
+            while read -r page; do
+              body="${body}- ${root}${page#site/}"$'\n'
+            done <<< "$changed"
+            body="${body}"$'\n'
+          fi
+          body="${body}Rebuilt on every push to the branch, removed when the pull request closes."
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/${PR}/comments?per_page=100" \
+            --jq ".[] | select(.body | startswith(\"${marker}\")) | .id" | head -n 1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/${existing}" -f body="$body" > /dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/${PR}/comments" -f body="$body" > /dev/null
+          fi
