@@ -1,0 +1,66 @@
+name: Deploy site to GitHub Pages
+
+# The site used to be built from the main branch by Pages itself. It is deployed from an
+# artifact instead so a pull request preview can be laid into a subfolder of the same site
+# (see preview.yml): Pages allows one deployment per repository, and this is the deployment
+# that carries both the main site and every preview.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Collect the site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Wait for the Pages artifact to be readable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # deploy-pages looks the artifact up once and gives up when the API has not caught up
+          # with the upload yet: "No artifacts named github-pages were found". It failed that way
+          # on this repo already, so wait for the artifact to appear before deploying.
+          for attempt in $(seq 1 30); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$count" -gt 0 ]; then
+              echo "The github-pages artifact is readable, ${attempt} check(s)."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "The github-pages artifact never became readable." >&2
+          exit 1
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
