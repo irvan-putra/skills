@@ -2,11 +2,15 @@
 
 Collections of agent skills and tools to try, published with GitHub Pages. Not all entries have been used or reviewed by us.
 
-- [Motion & content creation](https://vanipy.com/skills/motion/): motion-design agent skills, animation/3D libraries, and the video production pipeline (audio, beat sync, subtitles, export).
+- [Motion & content creation](https://vanipy.com/skills/motion/): motion-design agent skills (including blender-strata, a ten-stage gated Blender MCP skill set), animation/3D libraries, and the video production pipeline (audio, beat sync, subtitles, export).
 - [2D anime video with AI](https://vanipy.com/skills/anime/): agent skills, models and tools for anime production, from character sheets to finished episodes.
 - [Long-form movie generation with AI](https://vanipy.com/skills/movie/): StateWeaver and alternatives (ViMax, OpenStory, Take One, film-production-skills, MovieAgent, HoloCine) for multi-scene films with consistent characters, plus two unrelated projects both named ffmpeg-skill (kajisho5's toolkit and muhammaddadu's markdown skill) for editing, finishing and ffmpeg pipelines.
 
 Each entry links to its official source; entries are re-checked by Instinct (an AI assistant) when the page changes.
+
+## Notes: what is worth borrowing
+
+- **A validator per stage that freezes the earlier ones** (from blender-strata's `stage_gate_audit.py`). Each stage ends by running a check on what it just built, and the stages before it become read-only invariants, so a later step cannot quietly undo an earlier one. Our stale-gallery check and the dirty-diff check on generated pages are the same idea with one stage instead of ten: the check runs on the artifact and refuses the next step when it drifted. Worth using whenever a job has more than one stage that could undo the last.
 
 ---
 

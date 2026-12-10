@@ -83,6 +83,13 @@
       <p>Turns a script or article into an animated stickman video for faceless channels: story outline and storyboard for your approval, then voiceover, captions and sound. 15 styles, two engines: Model Engine writes per-scene prompts for AI video models, Code Engine renders in code. For Claude Code, Codex and more. MIT.</p>
       <div class="command-row"><code>npx skills add kaomei/stickman-video-director</code><button class="copy-command" type="button" data-command="npx skills add kaomei/stickman-video-director" aria-label="Copy command">Copy</button></div>
     </div>
+    <div class="card">
+      <span class="tag skill">agent skill</span>
+      <h3><a href="https://github.com/naddrzz/blender-strata">blender-strata</a></h3>
+      <p>Builds one procedural Blender scene from an empty file in ten gated stages, stage 0 to 9, split across six skills so the agent loads only the stage it is on: <b>strata</b> (stage 0 and the router), <b>strata-geometry</b> (stage 1), <b>strata-materials</b> (stages 2 to 4), <b>strata-atmosphere</b> (stages 5 and 6), <b>strata-compositing</b> (stages 7 and 8) and <b>strata-animation</b> (stage 9). The part worth reading is <code>stage_gate_audit.py</code> in the first skill: a validator the agent runs at each gate, which checks the invariants the earlier stages froze before the next one may start. Needs Blender 5.3, the version its API notes target (the author states 4.2 or newer and verified on 5.3.0), plus a Blender MCP server or the headless <code>blender -b -P</code> command line. MIT, by naddrzz.</p>
+      <p class="meta">Third-party, linked and not copied. Created 2026-12-05; 11 stars and one contributor when checked on 2026-12-10, so it is young. Light third-party audit here: the stages, the gates and the gate counts are the author's claims, nothing was run.</p>
+      <div class="command-row"><code>npx skills add naddrzz/blender-strata</code><button class="copy-command" type="button" data-command="npx skills add naddrzz/blender-strata" aria-label="Copy command">Copy</button></div>
+    </div>
   </div>
 
   <h2 id="animation-3d-libraries">Animation &amp; 3D libraries<button class="permalink" type="button" data-section="animation-3d-libraries" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
