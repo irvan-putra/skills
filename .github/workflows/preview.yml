@@ -73,6 +73,25 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      - name: Wait for the Pages artifact to be readable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # deploy-pages looks the artifact up once and gives up when the API has not caught up
+          # with the upload yet: "No artifacts named github-pages were found". It failed that way
+          # on this repo already, so wait for the artifact to appear before deploying.
+          for attempt in $(seq 1 30); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$count" -gt 0 ]; then
+              echo "The github-pages artifact is readable, ${attempt} check(s)."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "The github-pages artifact never became readable." >&2
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
@@ -86,21 +105,26 @@ jobs:
           set -euo pipefail
           marker='<!-- skills-pr-preview -->'
           root="${PAGE_URL}pr-preview/pr-${PR}/"
-          body=$(printf '%s\n' "$marker" "Preview of this pull request: ${root}" "")
+          root="${root/http:\/\//https:\/\/}"
           changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/${PR}/files?per_page=100" \
             --jq '.[].filename' | grep -E '\.html$' | head -n 5 || true)
-          if [ -n "$changed" ]; then
-            body="${body}Changed pages:"$'\n'
-            while read -r page; do
-              body="${body}- ${root}${page#site/}"$'\n'
-            done <<< "$changed"
-            body="${body}"$'\n'
-          fi
-          body="${body}Rebuilt on every push to the branch, removed when the pull request closes."
+          {
+            printf '%s\n\n' "$marker"
+            printf 'Preview of this pull request: %s\n' "$root"
+            if [ -n "$changed" ]; then
+              printf '\nChanged pages:\n'
+              while read -r page; do
+                printf -- '- %s%s\n' "$root" "${page#site/}"
+              done <<< "$changed"
+            fi
+            printf '\nRebuilt on every push to the branch, removed when the pull request closes.\n'
+          } > "$RUNNER_TEMP/preview-comment.md"
           existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/${PR}/comments?per_page=100" \
             --jq ".[] | select(.body | startswith(\"${marker}\")) | .id" | head -n 1)
           if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/${existing}" -f body="$body" > /dev/null
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/${existing}" \
+              -F body=@"$RUNNER_TEMP/preview-comment.md" > /dev/null
           else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/${PR}/comments" -f body="$body" > /dev/null
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/${PR}/comments" \
+              -F body=@"$RUNNER_TEMP/preview-comment.md" > /dev/null
           fi
