@@ -5,41 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion &amp; Content Creation Skills | vanipy</title>
 <meta name="description" content="A working toolbox of motion-design agent skills, animation and 3D libraries, production tools for making videos and other content, and review loops that check what actually rendered.">
+<link rel="stylesheet" href="../site.css">
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.55; background: #0f1115; color: #e8e9ec; }
   main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1 { font-size: 1.9rem; margin: 0 0 .35rem; }
-  h2 { font-size: 1.25rem; margin: 2.5rem 0 .25rem; border-bottom: 1px solid #2a2e38; padding-bottom: .35rem; }
-  p.sub { color: #9aa1ad; margin-top: 0; }
-  p.note { color: #9aa1ad; font-size: .9rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .9rem; margin-top: 1rem; }
-  .card { background: #171a21; border: 1px solid #2a2e38; border-radius: 10px; padding: 1rem 1.1rem; }
-  .card h3 { margin: 0 0 .15rem; font-size: 1.02rem; }
-  .card h3 a { color: #7db4ff; text-decoration: none; }
-  .card h3 a:hover { text-decoration: underline; }
-  .tag { display: inline-block; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: .1rem .45rem; margin-bottom: .5rem; }
-  .tag.skill { background: #14324f; color: #8fc3ff; }
   .tag.lib { background: #1e3a2a; color: #8fd9a8; }
-  .tag.tool { background: #3a2f14; color: #e3c573; }
-  .card p { margin: .4rem 0; font-size: .92rem; color: #c6cbd4; }
-  .card .command-row { display: flex; align-items: stretch; gap: .4rem; margin-top: .35rem; }
-  .card code { display: block; flex: 1 1 auto; min-width: 0; background: #0d0f13; border: 1px solid #2a2e38; border-radius: 5px; padding: .15rem .5rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .8rem; line-height: 1.55; color: #a8e6a1; margin-top: 0; letter-spacing: 0; font-variant-ligatures: none; font-kerning: none; white-space: pre-wrap; overflow-wrap: normal; overflow-x: auto; vertical-align: top; }
-  .command-token { display: inline-block; white-space: nowrap; }
   @media (max-width: 520px) { .card .command-row { flex-direction: column; gap: .35rem; } .copy-command { align-self: flex-end; } }
-  .copy-command { flex: 0 0 auto; min-height: 2rem; padding: .15rem .5rem; border: 1px solid #39414d; border-radius: 5px; background: #20242d; color: #d7dbe2; font: inherit; font-size: .75rem; cursor: pointer; }
-  .copy-command:hover, .copy-command:focus-visible { border-color: #7db4ff; color: #fff; }
   h2 .permalink { margin-left: .55rem; padding: 0 .4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #7d8490; font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; vertical-align: middle; }
-  h2 .permalink:hover, h2 .permalink:focus-visible { border-color: #7db4ff; color: #fff; }
-  .meta { font-size: .8rem; color: #7d8490; }
-  ol.pipeline { color: #c6cbd4; }
-  ol.pipeline li { margin: .3rem 0; }
-  a { color: #7db4ff; }
-  footer { margin-top: 3rem; font-size: .82rem; color: #7d8490; border-top: 1px solid #2a2e38; padding-top: 1rem; }
-  .skills-nav { margin: 0 0 1.1rem; font-size: .82rem; }
-  .skills-nav a { display: inline-block; color: #7db4ff; text-decoration: none; border: 1px solid #2a2e38; border-radius: 999px; padding: .18rem .6rem; }
-  .skills-nav a:hover, .skills-nav a:focus-visible { border-color: #7db4ff; color: #fff; }
 </style>
 </head>
 <body>
@@ -187,7 +159,6 @@
       <div class="command-row"><code>npx remotion render</code><button class="copy-command" type="button" data-command="npx remotion render" aria-label="Copy command">Copy</button></div>
     </div>
   </div>
-
 
   <h2 id="image-to-video">Image to video <span class="meta">(turn a still image into a moving clip with AI motion)</span><button class="permalink" type="button" data-section="image-to-video" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p class="note">Free or open-weight options only; hosted generators with free daily quotas (Kling, Luma and similar) are not listed because their terms change too often to keep verified. Each option runs on your own GPU, so a consumer NVIDIA card is the practical entry point; the lighter models note what they run on. Commands are copied from each project's README or docs and were not run here.</p>

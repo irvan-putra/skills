@@ -1,0 +1,30 @@
+name: Check the shared stylesheet
+
+# The four collection pages link site.css and keep a style block only for their own components.
+# This fails when a page grows a second copy of a shared rule, or styles a selector the sheet
+# carries, which is how the pages drifted apart before the sheet existed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'site.css'
+      - 'tools/check_css_sheet.py'
+      - '.github/workflows/check-css-sheet.yml'
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'site.css'
+      - 'tools/check_css_sheet.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  css-sheet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the pages use the shared sheet
+        run: python3 tools/check_css_sheet.py
