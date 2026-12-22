@@ -1,9 +1,13 @@
 name: Deploy site to GitHub Pages
 
-# The site used to be built from the main branch by Pages itself. It is deployed from an
-# artifact instead so a pull request preview can be laid into a subfolder of the same site
-# (see preview.yml): Pages allows one deployment per repository, and this is the deployment
-# that carries both the main site and every preview.
+# The site is deployed from an artifact rather than built from the main branch by Pages itself,
+# so what is published is exactly what the checks passed on.
+#
+# This is the only path that publishes this site. There used to be a second one, a workflow that
+# rebuilt the site from main on every pull request event to serve previews in /skills/pr-preview/,
+# and it could publish main's tree without waiting for this one. Irvan dropped previews on
+# 22 December 2026: a preview of a page nobody previews was not worth a second path to the live
+# site.
 #
 # The artifact is named after the run attempt and the deploy is attempted twice inside the run,
 # so a re-run of a failed job cannot leave two artifacts called github-pages behind, which
