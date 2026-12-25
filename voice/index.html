@@ -61,15 +61,17 @@
     <div class="card">
       <span class="tag model">open model</span>
       <h3><a href="https://github.com/SWivid/F5-TTS">F5-TTS</a></h3>
-      <p>Flow-matching model that reads like the reference clip you give it, with a rhythm that holds across long paragraphs. The base models are English and Chinese, and the community has finetuned it for other languages.</p>
-      <p class="meta">MIT code, CC-BY-NC-4.0 weights. Offline: yes, a GPU. Indonesian: not in the base model; community finetunes exist on Hugging Face, each with its own license. Cost: none for personal use.</p>
+      <p>Flow-matching model that reads like the reference clip you give it, with a rhythm that holds across long paragraphs. The base models are English and Chinese, and two community finetunes carry the languages the base does not.</p>
+      <p><a href="https://huggingface.co/Eempostor/F5-TTS-INDO-FINETUNE-V2">Eempostor/F5-TTS-INDO-FINETUNE-V2</a> adds Indonesian: a finetune of the base model trained on 132 hours of Indonesian YouTube audio. CC-BY-NC-4.0, so the audio cannot be sold. <a href="https://huggingface.co/jpgallegoar/F5-Spanish">jpgallegoar/F5-Spanish</a> adds Spanish from 218 hours of Spain and Latin American recordings, and its page contradicts itself on the licence: the field says CC-BY-NC-4.0 and the card text says CC0-1.0. Treat it as non-commercial until the author settles it.</p>
+      <p class="meta">MIT code, CC-BY-NC-4.0 weights on the base. Offline: yes, a GPU. Indonesian and Spanish: community finetunes only, and neither is cleared for commercial audio. Cost: none for personal use.</p>
       <div class="command-row"><code>pip install f5-tts</code><button class="copy-command" type="button" data-command="pip install f5-tts" aria-label="Copy command">Copy</button></div>
     </div>
     <div class="card">
       <span class="tag model">open model</span>
       <h3><a href="https://github.com/resemble-ai/chatterbox">Chatterbox</a></h3>
       <p>Resemble AI's 0.5B model with an exaggeration dial that goes from flat reading to theatre, plus paralinguistic tags such as <code>[laugh]</code> and <code>[cough]</code> on the Turbo and Nano variants. Multilingual V3 covers 23 languages; Nano is 110M and runs on CPU at about three times real time.</p>
-      <p class="meta">MIT. Retired in August 2026, so the code is an archive with no support or updates. Outputs carry a watermark. Offline: yes. Indonesian: no, Malay is the nearest of the 23. Cost: none.</p>
+      <p>Indonesian comes from a community finetune, <a href="https://huggingface.co/grandhigh/Chatterbox-TTS-Indonesian">grandhigh/Chatterbox-TTS-Indonesian</a>, built on the English Chatterbox base with a mixed Indonesian dataset. Its card says Apache-2.0, which allows commercial use with attribution, though the model page sets no licence field of its own.</p>
+      <p class="meta">MIT. Retired in August 2026, so the code is an archive with no support or updates. Outputs carry a watermark. Offline: yes. Indonesian: not in the base, the finetune above adds it. Cost: none.</p>
       <div class="command-row"><code>pip install chatterbox-tts</code><button class="copy-command" type="button" data-command="pip install chatterbox-tts" aria-label="Copy command">Copy</button></div>
     </div>
     <div class="card">
@@ -124,7 +126,7 @@
   </div>
 
   <h2 id="indonesian">Indonesian and Spanish, engine by engine <span class="meta">(checked on the source pages)</span><button class="permalink" type="button" data-section="indonesian" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-  <p class="note">Indonesian voices are thinner than English ones. Spanish is better served, mostly because the hosted services and the bigger voice collections cover it.</p>
+  <p class="note">Indonesian voices are thinner than English ones. Spanish is better served, mostly because the hosted services and the bigger voice collections cover it. Where a row says community finetune, the licence is that finetune's and not the base model's: of the three on this page, one allows commercial use, one forbids it, and one says two different things.</p>
   <div class="table-scroll">
   <table>
     <thead><tr><th>Engine</th><th>Indonesian</th><th>Spanish</th><th>What it means</th></tr></thead>
@@ -132,8 +134,8 @@
       <tr><td>Piper</td><td class="yes">yes</td><td class="yes">yes</td><td>Six Spanish voices: <code>es_ES</code> carlfm, davefx and sharvard, <code>es_MX</code> ald and claude, <code>es_AR</code> daniela. All of Piper's voices are community contributions. Indonesian has one.</td></tr>
       <tr><td>Kokoro-82M</td><td class="no">no</td><td class="yes">yes</td><td>Three Spanish voices of its own: <code>ef_dora</code>, <code>em_alex</code>, <code>em_santa</code>.</td></tr>
       <tr><td>XTTS-v2</td><td class="no">no</td><td class="yes">yes</td><td>Spanish is one of its 17 languages, and it clones the voice from a clip instead of shipping voices.</td></tr>
-      <tr><td>F5-TTS</td><td class="no">not in the base</td><td class="no">not in the base</td><td>English and Chinese base models; Spanish and Indonesian both come from community finetunes on Hugging Face.</td></tr>
-      <tr><td>Chatterbox</td><td class="no">no</td><td class="yes">yes</td><td>Spanish is in the 23, and Resemble ships its own Spain Spanish and LatAm Spanish finetunes.</td></tr>
+      <tr><td>F5-TTS</td><td class="no">community finetune</td><td class="no">community finetune</td><td>Neither is in the base. The Indonesian finetune is CC-BY-NC-4.0; the Spanish one's page says both CC-BY-NC-4.0 and CC0-1.0.</td></tr>
+      <tr><td>Chatterbox</td><td class="no">community finetune</td><td class="yes">yes</td><td>Spanish is in the 23, and Resemble ships its own Spain Spanish and LatAm Spanish finetunes. Indonesian is a community finetune, Apache-2.0 per its card.</td></tr>
       <tr><td>Orpheus TTS</td><td class="no">not in the English models</td><td class="no">research family only</td><td>Spanish and Italian share one research release, <code>es_it</code>.</td></tr>
       <tr><td>IndexTTS-2.5</td><td class="no">no</td><td class="yes">yes</td><td>One of its five languages.</td></tr>
       <tr><td>ElevenLabs</td><td class="yes">yes</td><td class="yes">yes</td><td>Spain and Mexico in v2, more across v3 and v4.</td></tr>
