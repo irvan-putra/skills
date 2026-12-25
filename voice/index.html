@@ -10,13 +10,14 @@
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.55; background: #0f1115; color: #e8e9ec; }
   main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   h2 .permalink { margin-left: .55rem; padding: 0 .4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #9aa1ad; font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; vertical-align: middle; }
+  .table-scroll { overflow-x: auto; }
   .card p code { display: inline; background: none; border: 0; padding: 0; margin: 0; color: #a8e6a1; font-size: .92em; white-space: normal; overflow-wrap: anywhere; }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .9rem; }
   th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #2a2e38; vertical-align: top; }
   th { color: #9aa1ad; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
   td.yes { color: #8fd9a8; }
   td.no { color: #c98a8a; }
-  @media (max-width: 520px) { .card .command-row { flex-direction: column; gap: .35rem; } .copy-command { align-self: flex-end; } th, td { padding: .35rem .4rem; } }
+  @media (max-width: 520px) { .card .command-row { flex-direction: column; gap: .35rem; } .copy-command { align-self: flex-end; } th, td { padding: .35rem .4rem; font-size: .82rem; } }
 </style>
 </head>
 <body>
@@ -118,29 +119,32 @@
       <span class="tag service">service</span>
       <h3><a href="https://platform.openai.com/docs/guides/text-to-speech">OpenAI TTS</a></h3>
       <p><code>gpt-4o-mini-tts</code> took a plain-language instruction for tone, such as "speak in a cheerful and positive tone", which made it the easiest hosted voice to direct without SSML.</p>
-      <p class="meta">Being retired: <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code> shut down on 6 January 2027, and new work goes through the Realtime API, billed per token. Offline: no. Indonesian: the docs do not list languages, the voice follows the text you send. Not tested here.</p>
+      <p class="meta">Being retired: <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code> shut down on 6 January 2027, and new work goes through the Realtime API, billed per token. Offline: no. Indonesian: listed, following Whisper's languages, with the voices tuned for English. Not tested here.</p>
     </div>
   </div>
 
-  <h2 id="indonesian">Indonesian, engine by engine <span class="meta">(checked on the source pages)</span><button class="permalink" type="button" data-section="indonesian" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-  <p class="note">Indonesian voices are thinner than English ones. The offline engines mostly skip it, and the hosted services all have it.</p>
+  <h2 id="indonesian">Indonesian and Spanish, engine by engine <span class="meta">(checked on the source pages)</span><button class="permalink" type="button" data-section="indonesian" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Indonesian voices are thinner than English ones. Spanish is better served, mostly because the hosted services and the bigger voice collections cover it.</p>
+  <div class="table-scroll">
   <table>
-    <thead><tr><th>Engine</th><th>Indonesian</th><th>What it means</th></tr></thead>
+    <thead><tr><th>Engine</th><th>Indonesian</th><th>Spanish</th><th>What it means</th></tr></thead>
     <tbody>
-      <tr><td>Piper</td><td class="yes">yes</td><td>One voice, <code>id_ID-news_tts</code>, medium quality.</td></tr>
-      <tr><td>Kokoro-82M</td><td class="no">no</td><td>8 languages, Indonesian is not one of them.</td></tr>
-      <tr><td>XTTS-v2</td><td class="no">no</td><td>17 languages, none of them Indonesian or Malay.</td></tr>
-      <tr><td>F5-TTS</td><td class="no">not in the base</td><td>English and Chinese base models; community finetunes exist.</td></tr>
-      <tr><td>Chatterbox</td><td class="no">no</td><td>23 languages, Malay is the closest.</td></tr>
-      <tr><td>Orpheus TTS</td><td class="no">not in the English models</td><td>A separate multilingual research family exists.</td></tr>
-      <tr><td>IndexTTS-2.5</td><td class="no">no</td><td>Chinese, English, Japanese, Spanish, Arabic.</td></tr>
-      <tr><td>ElevenLabs</td><td class="yes">yes</td><td>Multilingual v2 and up.</td></tr>
-      <tr><td>Gemini TTS</td><td class="yes">yes</td><td>Also Javanese.</td></tr>
-      <tr><td>Google Cloud TTS</td><td class="yes">yes</td><td><code>id-ID</code> voices across the model tiers.</td></tr>
-      <tr><td>Azure Speech</td><td class="yes">yes</td><td><code>id-ID</code> is a supported TTS locale.</td></tr>
-      <tr><td>OpenAI TTS</td><td class="no">not listed</td><td>The docs do not enumerate languages.</td></tr>
+      <tr><td>Piper</td><td class="yes">yes</td><td class="yes">yes</td><td>Six Spanish voices: <code>es_ES</code> carlfm, davefx and sharvard, <code>es_MX</code> ald and claude, <code>es_AR</code> daniela. All of Piper's voices are community contributions. Indonesian has one.</td></tr>
+      <tr><td>Kokoro-82M</td><td class="no">no</td><td class="yes">yes</td><td>Three Spanish voices of its own: <code>ef_dora</code>, <code>em_alex</code>, <code>em_santa</code>.</td></tr>
+      <tr><td>XTTS-v2</td><td class="no">no</td><td class="yes">yes</td><td>Spanish is one of its 17 languages, and it clones the voice from a clip instead of shipping voices.</td></tr>
+      <tr><td>F5-TTS</td><td class="no">not in the base</td><td class="no">not in the base</td><td>English and Chinese base models; Spanish and Indonesian both come from community finetunes on Hugging Face.</td></tr>
+      <tr><td>Chatterbox</td><td class="no">no</td><td class="yes">yes</td><td>Spanish is in the 23, and Resemble ships its own Spain Spanish and LatAm Spanish finetunes.</td></tr>
+      <tr><td>Orpheus TTS</td><td class="no">not in the English models</td><td class="no">research family only</td><td>Spanish and Italian share one research release, <code>es_it</code>.</td></tr>
+      <tr><td>IndexTTS-2.5</td><td class="no">no</td><td class="yes">yes</td><td>One of its five languages.</td></tr>
+      <tr><td>ElevenLabs</td><td class="yes">yes</td><td class="yes">yes</td><td>Spain and Mexico in v2, more across v3 and v4.</td></tr>
+      <tr><td>Gemini TTS</td><td class="yes">yes</td><td class="yes">yes</td><td>Both in its 130+ languages, along with Javanese.</td></tr>
+      <tr><td>Google Cloud TTS</td><td class="yes">yes</td><td class="yes">yes</td><td><code>es-ES</code> and <code>es-US</code> in Chirp 3 HD.</td></tr>
+      <tr><td>Azure Speech</td><td class="yes">yes</td><td class="yes">yes</td><td><code>es-AR</code>, <code>es-ES</code>, <code>es-MX</code> and <code>es-US</code>.</td></tr>
+      <tr><td>OpenAI TTS</td><td class="yes">listed</td><td class="yes">listed</td><td>No language setting at all; see the note below.</td></tr>
     </tbody>
   </table>
+  </div>
+  <p class="note">OpenAI behaves differently from everything else here. It has no language setting and no per-language voices: it reads whatever language the text is written in, with the same voices. Its documentation says the model follows Whisper's language list and performs well in those languages "despite voices being optimized for English", and Spanish is on that list. The catch is the accent. In OpenAI's own forum a Spanish-speaking user reports the voice falling into a Latin American accent even when asked for Spain Spanish (<a href="https://community.openai.com/t/spanish-spain-openai-tts-models/1355551">September 2025</a>), and an earlier thread collects the same complaint in German, French, Chinese and Dutch, one of them saying the German "sounds like an American that does speak German really really well" (<a href="https://community.openai.com/t/can-i-choose-the-tts-language/477491">November 2023</a>). So Spanish from OpenAI is intelligible, evenly paced and cheap, and it is the voice of an English speaker reading Spanish well. Good enough to have a document read aloud; not the voice to cast as a native speaker.</p>
 
   <h2 id="intonation">What makes speech sound alive <span class="meta">(the four levers)</span><button class="permalink" type="button" data-section="intonation" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <ol class="pipeline">
