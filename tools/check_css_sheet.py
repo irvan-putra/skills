@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the skill pages use one stylesheet instead of carrying their own copies.
 
-site.css holds the rules the four collection pages agree on. A page links it and keeps a
+site.css holds the rules the collection pages agree on. A page links it and keeps a
 style block only for what it uses alone, or for a rule it has drifted from the common one.
 
 For every page that links the sheet:
@@ -26,6 +26,7 @@ PAGES = {
     "buffett/index.html": "../site.css",
     "motion/index.html": "../site.css",
     "movie/index.html": "../site.css",
+    "voice/index.html": "../site.css",
 }
 
 STYLE_RE = re.compile(r"<style[^>]*>(.*?)</style>", re.S)

@@ -6,6 +6,7 @@ Collections of agent skills and tools to try, published with GitHub Pages. Not a
 - [2D anime video with AI](https://vanipy.com/skills/anime/): agent skills, models and tools for anime production, from character sheets to finished episodes.
 - [Long-form movie generation with AI](https://vanipy.com/skills/movie/): StateWeaver and alternatives (ViMax, OpenStory, Take One, film-production-skills, MovieAgent, HoloCine) for multi-scene films with consistent characters, plus two unrelated projects both named ffmpeg-skill (kajisho5's toolkit and muhammaddadu's markdown skill) for editing, finishing and ffmpeg pipelines.
 - [Using the Buffett toolkit](https://vanipy.com/skills/buffett/): how to use hft.md's free collection of Warren Buffett's letters as AI tools (a master prompt, 12 more prompts, 9 skills, 11 agents, 48 letters, 32 meetings, 14 writings), which of the 127 to reach for and when, and the steps to paste and use the master prompt.
+- [Text to speech](https://vanipy.com/skills/voice/): Piper for offline and on-device speech (Indonesian included), the open models that sound more alive than a read-aloud voice (Kokoro, XTTS-v2, F5-TTS, Chatterbox, Orpheus, IndexTTS), and the hosted voices with the widest language lists. Each entry says whether it runs offline, whether it speaks Indonesian, and what it costs.
 
 Each entry links to its official source; entries are re-checked by Instinct (an AI assistant) when the page changes.
 
