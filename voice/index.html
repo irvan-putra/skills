@@ -27,13 +27,13 @@
   <p class="sub">Engines you run on your own machine and services you call per character. Each entry says whether it runs offline, whether it speaks Indonesian, and what it costs. Starts with Piper, then the ones built to sound more alive than a read-aloud voice.</p>
 
   <h2 id="piper">Piper <span class="meta">(the pick for offline)</span><button class="permalink" type="button" data-section="piper" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-  <p class="note">Small VITS voices exported to ONNX, phonemized with espeak-ng, run on the CPU. The engine is a Python package plus a voice file, and nothing leaves the machine.</p>
+  <p class="note">Small VITS voices exported to ONNX, phonemized with <a href="https://github.com/espeak-ng/espeak-ng">espeak-ng</a>, run on the CPU. The engine is a Python package plus a voice file, and nothing leaves the machine.</p>
   <div class="grid">
     <div class="card">
       <span class="tag tool">engine</span>
       <h3><a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a></h3>
       <p>Fast local neural text to speech, now maintained by the Open Home Foundation. A medium voice is around 60 MB, and on a laptop CPU it keeps up with real time. 6.7k stars.</p>
-      <p class="meta">GPL-3.0 engine. Each voice carries its own license in its MODEL_CARD, and the Indonesian voice is not on the project's commercial-use list, so read that card before selling the audio. Offline: yes. Indonesian: yes, <code>id_ID-news_tts</code> at medium quality, retrained in December 2026. Cost: none. Not tested here. <a href="https://rhasspy.github.io/piper-samples/">Listen to the voices</a>.</p>
+      <p class="meta"><a href="https://github.com/OHF-Voice/piper1-gpl/blob/main/COPYING">GPL-3.0</a> engine. Each voice carries its own license in its <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/id/id_ID/news_tts/medium">MODEL_CARD</a>, and the Indonesian voice is not on the project's <a href="https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md">commercial-use list</a>, so read that card before selling the audio. Offline: yes. Indonesian: yes, <code>id_ID-news_tts</code> at medium quality, retrained in December 2026. Cost: none. Not tested here. <a href="https://rhasspy.github.io/piper-samples/">Listen to the voices</a>.</p>
       <div class="command-row"><code>pip install piper-tts</code><button class="copy-command" type="button" data-command="pip install piper-tts" aria-label="Copy command">Copy</button></div>
       <div class="command-row"><code>python3 -m piper_tts.download_voices id_ID-news_tts</code><button class="copy-command" type="button" data-command="python3 -m piper_tts.download_voices id_ID-news_tts" aria-label="Copy command">Copy</button></div>
       <div class="command-row"><code>python3 -m piper_tts -m id_ID-news_tts -f out.wav -- &#x27;Halo, apa kabar?&#x27;</code><button class="copy-command" type="button" data-command="python3 -m piper_tts -m id_ID-news_tts -f out.wav -- 'Halo, apa kabar?'" aria-label="Copy command">Copy</button></div>
@@ -48,7 +48,7 @@
       <span class="tag model">open model</span>
       <h3><a href="https://github.com/hexgrad/kokoro">Kokoro-82M</a></h3>
       <p>82 million parameters, 24 kHz, 54 voices across 8 languages: American and British English, Spanish, French, Hindi, Italian, Japanese, Brazilian Portuguese and Mandarin. Natural enough for narration at a size that fits on a phone, which is why it is also the cheapest of these to serve.</p>
-      <p class="meta">Apache-2.0 weights. Offline: yes, CPU is enough. Indonesian: no. Cost: none; a hosted API serves it for under $1 per million characters (model card, April 2025). Needs espeak-ng installed. Not tested here.</p>
+      <p class="meta">Apache-2.0 weights. Offline: yes, CPU is enough. Indonesian: no. Cost: none; a hosted API serves it for under $1 per million characters (<a href="https://huggingface.co/hexgrad/Kokoro-82M">model card</a>, April 2025). Needs espeak-ng installed. Not tested here.</p>
       <div class="command-row"><code>pip install kokoro soundfile</code><button class="copy-command" type="button" data-command="pip install kokoro soundfile" aria-label="Copy command">Copy</button></div>
     </div>
     <div class="card">
@@ -63,7 +63,7 @@
       <h3><a href="https://github.com/SWivid/F5-TTS">F5-TTS</a></h3>
       <p>Flow-matching model that reads like the reference clip you give it, with a rhythm that holds across long paragraphs. The base models are English and Chinese, and two community finetunes carry the languages the base does not.</p>
       <p><a href="https://huggingface.co/Eempostor/F5-TTS-INDO-FINETUNE-V2">Eempostor/F5-TTS-INDO-FINETUNE-V2</a> adds Indonesian: a finetune of the base model trained on 132 hours of Indonesian YouTube audio. CC-BY-NC-4.0, so the audio cannot be sold. <a href="https://huggingface.co/jpgallegoar/F5-Spanish">jpgallegoar/F5-Spanish</a> adds Spanish from 218 hours of Spain and Latin American recordings, and its page contradicts itself on the licence: the field says CC-BY-NC-4.0 and the card text says CC0-1.0. Treat it as non-commercial until the author settles it.</p>
-      <p class="meta">MIT code, CC-BY-NC-4.0 weights on the base. Offline: yes, a GPU. Indonesian and Spanish: community finetunes only, and neither is cleared for commercial audio. Cost: none for personal use.</p>
+      <p class="meta">MIT code, <a href="https://huggingface.co/SWivid/F5-TTS">CC-BY-NC-4.0 weights</a> on the base. Offline: yes, a GPU. Indonesian and Spanish: community finetunes only, and neither is cleared for commercial audio. Cost: none for personal use.</p>
       <div class="command-row"><code>pip install f5-tts</code><button class="copy-command" type="button" data-command="pip install f5-tts" aria-label="Copy command">Copy</button></div>
     </div>
     <div class="card">
@@ -78,14 +78,14 @@
       <span class="tag model">open model</span>
       <h3><a href="https://github.com/canopyai/Orpheus-TTS">Orpheus TTS</a></h3>
       <p>A Llama-3B speech model that takes emotion and intonation as tags in the text, such as <code>&lt;laugh&gt;</code> and <code>&lt;sigh&gt;</code>, clones a voice from a short clip, and streams from about 200 ms.</p>
-      <p class="meta">Apache-2.0. The released models are English; a multilingual research family of 7 language pairs sits beside them. Offline: yes, a GPU. Indonesian: not in the English models. Cost: none.</p>
+      <p class="meta">Apache-2.0. The released models are English; a <a href="https://huggingface.co/canopylabs">multilingual research family</a> of 7 language pairs sits beside them. Offline: yes, a GPU. Indonesian: not in the English models. Cost: none.</p>
       <div class="command-row"><code>pip install orpheus-speech</code><button class="copy-command" type="button" data-command="pip install orpheus-speech" aria-label="Copy command">Copy</button></div>
     </div>
     <div class="card">
       <span class="tag model">open model</span>
       <h3><a href="https://github.com/index-tts/index-tts">IndexTTS-2.5</a></h3>
       <p>bilibili's zero-shot clone that takes the emotion from a separate reference clip, so the words and the feeling can come from two different recordings. Speaking speed is controllable and durations can be pinned for dubbing. Chinese, English, Japanese, Spanish and Arabic.</p>
-      <p class="meta">bilibili Model Use License: free to use, commercial use included, unless you pass 100 million monthly users or RMB 1 billion in yearly revenue. Offline: yes, CUDA 12.8 and a GPU. Indonesian: no. Cost: none.</p>
+      <p class="meta"><a href="https://github.com/index-tts/index-tts/blob/main/LICENSE">bilibili Model Use License</a>: free to use, commercial use included, unless you pass 100 million monthly users or RMB 1 billion in yearly revenue. Offline: yes, CUDA 12.8 and a GPU. Indonesian: no. Cost: none.</p>
       <div class="command-row"><code>uv sync --all-extras</code><button class="copy-command" type="button" data-command="uv sync --all-extras" aria-label="Copy command">Copy</button></div>
     </div>
   </div>
@@ -97,31 +97,31 @@
       <span class="tag service">service</span>
       <h3><a href="https://elevenlabs.io">ElevenLabs</a></h3>
       <p>Expressive by design: v3 and v4 add audio tags and dramatic delivery across 70+ and 90+ languages, and multilingual v2 covers 29 languages including Indonesian, with voice cloning and a large voice library.</p>
-      <p class="meta">Per character, sold in credits. Free tier 10,000 credits a month, Starter $5 for 30,000, Creator $22 for 121,000, which works out at about $0.18 per 1,000 characters. Flash v2.5 is half the price per character. Offline: no. Indonesian: yes.</p>
+      <p class="meta">Per character, sold in credits (<a href="https://elevenlabs.io/pricing">pricing page</a>). Free tier 10,000 credits a month, Starter $5 for 30,000, Creator $22 for 121,000, which works out at about $0.18 per 1,000 characters. Flash v2.5 is half the price per character. Offline: no. Indonesian: yes.</p>
     </div>
     <div class="card">
       <span class="tag service">service</span>
       <h3><a href="https://ai.google.dev/gemini-api/docs/speech-generation">Gemini TTS</a></h3>
       <p>Takes a style instruction next to each line of text, the way you would brief a narrator, and supports more than 130 languages including Indonesian and Javanese. Single speaker and two-speaker dialogue.</p>
-      <p class="meta">Per token: $9 per million audio tokens on Gemini 3.8 Flash TTS, about 25 tokens per second of speech, so roughly $0.80 an hour of audio; $6 on Flash-Lite. Input text is $0.50 per million tokens. Preview pricing holds to 31 December 2026 and doubles on 1 January 2027. Offline: no. Indonesian: yes.</p>
+      <p class="meta">Per token (<a href="https://ai.google.dev/gemini-api/docs/pricing">pricing page</a>): $9 per million audio tokens on Gemini 3.8 Flash TTS, about 25 tokens per second of speech, so roughly $0.80 an hour of audio; $6 on Flash-Lite. Input text is $0.50 per million tokens. Preview pricing holds to 31 December 2026 and doubles on 1 January 2027. Offline: no. Indonesian: yes.</p>
     </div>
     <div class="card">
       <span class="tag service">service</span>
       <h3><a href="https://cloud.google.com/text-to-speech">Google Cloud Text-to-Speech</a></h3>
       <p>The long-running option: Chirp 3 HD voices plus the older WaveNet and Neural2 voices, with SSML for pitch, rate, pauses and pronunciation. Indonesian voices are listed for <code>id-ID</code>.</p>
-      <p class="meta">Per character: Chirp 3 HD $30 per million with 1 million free a month, Neural2 $16, WaveNet and Standard $4, Studio $160. Offline: no. Indonesian: yes.</p>
+      <p class="meta">Per character (<a href="https://cloud.google.com/text-to-speech/pricing">pricing page</a>): Chirp 3 HD $30 per million with 1 million free a month, Neural2 $16, WaveNet and Standard $4, Studio $160. Offline: no. Indonesian: yes.</p>
     </div>
     <div class="card">
       <span class="tag service">service</span>
       <h3><a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech">Azure Speech</a></h3>
       <p>Prebuilt neural voices with SSML styles, plus the newer HD and MAI voices. Indonesian is one of the supported locales, and SSML is where the pitch and rate control lives.</p>
-      <p class="meta">Per character: $15 per million for neural, $22 for neural HD and MAI-Voice, with 0.5 million characters free a month. Offline: no. Indonesian: yes.</p>
+      <p class="meta">Per character (<a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/">pricing page</a>): $15 per million for neural, $22 for neural HD and MAI-Voice, with 0.5 million characters free a month. Offline: no. Indonesian: yes.</p>
     </div>
     <div class="card">
       <span class="tag service">service</span>
       <h3><a href="https://platform.openai.com/docs/guides/text-to-speech">OpenAI TTS</a></h3>
       <p><code>gpt-4o-mini-tts</code> took a plain-language instruction for tone, such as "speak in a cheerful and positive tone", which made it the easiest hosted voice to direct without SSML. It has no language setting and no Spanish voice to choose: its 13 voices are optimized for English, and the language comes from the text you send. OpenAI's Spanish voices live in GPT-Live, its full-duplex voice model, whose table lists seven: <code>calandria</code>, <code>compas</code> and <code>hornero</code> (Argentine), <code>luciernaga</code> and <code>destello</code> (Mexican), <code>senda</code> and <code>lino</code> (Spain).</p>
-      <p class="meta">The seven come from OpenAI's own voice table in its <a href="https://developers.openai.com/api/docs/guides/live-conversations">GPT-Live sessions guide</a>. The "five Spanish voices" figure comes from LobbyStack's dated roundup of OpenAI's four voice lists (<a href="https://lobbystack.com/blog/openai-voices/">9 December 2026</a>), which counted the Argentine and Mexican five; the two Spain voices have joined since. Being retired: <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code> shut down on 6 January 2027, and new work goes through the Realtime API, billed per token. Offline: no. Indonesian: listed, following Whisper's languages, with the voices tuned for English. Not tested here.</p>
+      <p class="meta">The seven come from OpenAI's own voice table in its <a href="https://developers.openai.com/api/docs/guides/live-conversations">GPT-Live sessions guide</a>. The "five Spanish voices" figure comes from LobbyStack's dated roundup of OpenAI's four voice lists (<a href="https://lobbystack.com/blog/openai-voices/">9 December 2026</a>), which counted the Argentine and Mexican five; the two Spain voices have joined since. Being retired: <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code> shut down on 6 January 2027, and new work goes through the Realtime API, <a href="https://platform.openai.com/docs/pricing">billed per token</a>. Offline: no. Indonesian: listed, following Whisper's languages, with the voices tuned for English. Not tested here.</p>
     </div>
   </div>
 
@@ -131,12 +131,12 @@
   <table>
     <thead><tr><th>Engine</th><th>Indonesian</th><th>Spanish</th><th>What it means</th></tr></thead>
     <tbody>
-      <tr><td>Piper</td><td class="yes">yes</td><td class="yes">yes</td><td>Six Spanish voices: <code>es_ES</code> carlfm, davefx and sharvard, <code>es_MX</code> ald and claude, <code>es_AR</code> daniela. All of Piper's voices are community contributions. Indonesian has one.</td></tr>
-      <tr><td>Kokoro-82M</td><td class="no">no</td><td class="yes">yes</td><td>Three Spanish voices of its own: <code>ef_dora</code>, <code>em_alex</code>, <code>em_santa</code>.</td></tr>
+      <tr><td>Piper</td><td class="yes">yes</td><td class="yes">yes</td><td><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/es">Six Spanish voices</a>: <code>es_ES</code> carlfm, davefx and sharvard, <code>es_MX</code> ald and claude, <code>es_AR</code> daniela. All of Piper's voices are community contributions. Indonesian has one.</td></tr>
+      <tr><td>Kokoro-82M</td><td class="no">no</td><td class="yes">yes</td><td><a href="https://huggingface.co/hexgrad/Kokoro-82M/tree/main/voices">Three Spanish voices</a> of its own: <code>ef_dora</code>, <code>em_alex</code>, <code>em_santa</code>.</td></tr>
       <tr><td>XTTS-v2</td><td class="no">no</td><td class="yes">yes</td><td>Spanish is one of its 17 languages, and it clones the voice from a clip instead of shipping voices.</td></tr>
-      <tr><td>F5-TTS</td><td class="no">community finetune</td><td class="no">community finetune</td><td>Neither is in the base. The Indonesian finetune is CC-BY-NC-4.0; the Spanish one's page says both CC-BY-NC-4.0 and CC0-1.0.</td></tr>
-      <tr><td>Chatterbox</td><td class="no">community finetune</td><td class="yes">yes</td><td>Spanish is in the 23, and Resemble ships its own Spain Spanish and LatAm Spanish finetunes. Indonesian is a community finetune, Apache-2.0 per its card.</td></tr>
-      <tr><td>Orpheus TTS</td><td class="no">not in the English models</td><td class="no">research family only</td><td>Spanish and Italian share one research release, <code>es_it</code>.</td></tr>
+      <tr><td>F5-TTS</td><td class="no">community finetune</td><td class="no">community finetune</td><td>Neither is in the base. The <a href="https://huggingface.co/Eempostor/F5-TTS-INDO-FINETUNE-V2">Indonesian finetune</a> is CC-BY-NC-4.0; the <a href="https://huggingface.co/jpgallegoar/F5-Spanish">Spanish one</a> says both CC-BY-NC-4.0 and CC0-1.0.</td></tr>
+      <tr><td>Chatterbox</td><td class="no">community finetune</td><td class="yes">yes</td><td>Spanish is in the 23, and Resemble ships its own <a href="https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es">Spain Spanish</a> and <a href="https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-mx-latam">LatAm Spanish</a> finetunes. Indonesian is a <a href="https://huggingface.co/grandhigh/Chatterbox-TTS-Indonesian">community finetune</a>, Apache-2.0 per its card.</td></tr>
+      <tr><td>Orpheus TTS</td><td class="no">not in the English models</td><td class="no">research family only</td><td>Spanish and Italian share one <a href="https://huggingface.co/canopylabs/3b-es_it-ft-research_release">research release</a>, <code>es_it</code>.</td></tr>
       <tr><td>IndexTTS-2.5</td><td class="no">no</td><td class="yes">yes</td><td>One of its five languages.</td></tr>
       <tr><td>ElevenLabs</td><td class="yes">yes</td><td class="yes">yes</td><td>Spain and Mexico in v2, more across v3 and v4.</td></tr>
       <tr><td>Gemini TTS</td><td class="yes">yes</td><td class="yes">yes</td><td>Both in its 130+ languages, along with Javanese.</td></tr>
@@ -146,13 +146,13 @@
     </tbody>
   </table>
   </div>
-  <p class="note">OpenAI behaves differently from everything else here. It has no language setting and no per-language voices on the speech endpoint: it reads whatever language the text is written in, with the same 13 English-optimized voices, and none of them is Spanish. The Spanish voices OpenAI does have are in GPT-Live, its ChatGPT voice product, not in the endpoint anyone calls for a file: seven of them on its voice table, three Argentine, two Mexican and two Spain. That split is the thing to watch: "OpenAI has Spanish voices" is true, and it still does not get you one through the speech API. Its documentation says the model follows Whisper's language list and performs well in those languages "despite voices being optimized for English", and Spanish is on that list. The catch is the accent. In OpenAI's own forum a Spanish-speaking user reports the voice falling into a Latin American accent even when asked for Spain Spanish (<a href="https://community.openai.com/t/spanish-spain-openai-tts-models/1355551">September 2025</a>), and an earlier thread collects the same complaint in German, French, Chinese and Dutch, one of them saying the German "sounds like an American that does speak German really really well" (<a href="https://community.openai.com/t/can-i-choose-the-tts-language/477491">November 2023</a>). So Spanish from OpenAI is intelligible, evenly paced and cheap, and it is the voice of an English speaker reading Spanish well. Good enough to have a document read aloud; not the voice to cast as a native speaker.</p>
+  <p class="note">OpenAI behaves differently from everything else here. It has no language setting and no per-language voices on the speech endpoint: it reads whatever language the text is written in, with the same 13 English-optimized voices, and none of them is Spanish. The Spanish voices OpenAI does have are in GPT-Live, its ChatGPT voice product, not in the endpoint anyone calls for a file: seven of them on its voice table, three Argentine, two Mexican and two Spain. That split is the thing to watch: "OpenAI has Spanish voices" is true, and it still does not get you one through the speech API. Its documentation says the model follows <a href="https://github.com/openai/whisper">Whisper's language list</a> and performs well in those languages "despite voices being optimized for English", and Spanish is on that list. The catch is the accent. In OpenAI's own forum a Spanish-speaking user reports the voice falling into a Latin American accent even when asked for Spain Spanish (<a href="https://community.openai.com/t/spanish-spain-openai-tts-models/1355551">September 2025</a>), and an earlier thread collects the same complaint in German, French, Chinese and Dutch, one of them saying the German "sounds like an American that does speak German really really well" (<a href="https://community.openai.com/t/can-i-choose-the-tts-language/477491">November 2023</a>). So Spanish from OpenAI is intelligible, evenly paced and cheap, and it is the voice of an English speaker reading Spanish well. Good enough to have a document read aloud; not the voice to cast as a native speaker.</p>
 
   <h2 id="intonation">What makes speech sound alive <span class="meta">(the four levers)</span><button class="permalink" type="button" data-section="intonation" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <ol class="pipeline">
     <li>The model. A voice trained on read-aloud narration has one shape of sentence. The expressive models were trained on conversation, performance and emotion, which is most of the difference you hear.</li>
-    <li>The direction. A style instruction (Gemini TTS, OpenAI TTS), a tag in the text (Orpheus, ElevenLabs v3) or a dial (Chatterbox's exaggeration) tells the model how to say it. This is the cheapest way to get a livelier read out of a model you already have.</li>
-    <li>The reference clip. Cloning copies the delivery of the clip, not just the timbre, so pick a reference that already sounds the way you want the output to sound. XTTS-v2 and IndexTTS-2 can take voice and emotion from two different clips.</li>
+    <li>The direction. A style instruction (<a href="https://ai.google.dev/gemini-api/docs/speech-generation">Gemini TTS</a>, <a href="https://platform.openai.com/docs/guides/text-to-speech">OpenAI TTS</a>), a tag in the text (<a href="https://github.com/canopyai/Orpheus-TTS">Orpheus</a>, <a href="https://elevenlabs.io/docs/models">ElevenLabs v3</a>) or a dial (<a href="https://github.com/resemble-ai/chatterbox">Chatterbox</a>'s exaggeration) tells the model how to say it. This is the cheapest way to get a livelier read out of a model you already have.</li>
+    <li>The reference clip. Cloning copies the delivery of the clip, not just the timbre, so pick a reference that already sounds the way you want the output to sound. <a href="https://huggingface.co/coqui/XTTS-v2">XTTS-v2</a> and <a href="https://github.com/index-tts/index-tts">IndexTTS-2</a> can take voice and emotion from two different clips.</li>
     <li>The text. Short clauses, real punctuation and a sentence that ends somewhere give a model somewhere to breathe. Long unbroken sentences flatten every engine on this page.</li>
   </ol>
 
