@@ -49,6 +49,12 @@ COST_MIN = 0.004
 COST_MAX = 0.15
 
 DOT = "#7db4ff"
+KIND_COLOURS = {"service": "#7db4ff", "open": "#8fd9a8", "both": "#c9a2ff"}
+KIND_WORDS = {
+    "service": "a service, a provider's API you call",
+    "open": "an open-weight model, you run the weights yourself",
+    "both": "both, open weights that a hosted API also serves",
+}
 FRONTIER = "#e3c573"
 GRID = "#2a2e38"
 TEXT = "#c6cbd4"
@@ -93,6 +99,30 @@ def frontier(entries):
     return out
 
 
+def kind_of(data, name):
+    for engine in data["engines"]:
+        if engine["name"] == name:
+            return engine["kind"]
+    for model in data["open_models"]:
+        if model["name"] == name:
+            return model["kind"]
+    raise KeyError(f"no kind recorded for {name}")
+
+
+def legend(data):
+    items = []
+    for kind in ("service", "open", "both"):
+        items.append(
+            f'<span class="legend-item"><span class="dot" style="background:{KIND_COLOURS[kind]}"></span>{KIND_WORDS[kind]}</span>'
+        )
+    joined = " ".join(items)
+    return (
+        f'<p class="note legend">Colour is the kind of engine, never the score: {joined}. '
+        f'Filled and hollow are a different fact: a filled dot was timed here, a hollow one sits at Kokoro\'s measured rate. '
+        f'Each kind rests on the engine\'s own page, the weights repository for an open-weight claim and the pricing page for a service.</p>'
+    )
+
+
 def page_engine_names(data):
     """Every engine on the page, so a panel can name the ones its own board does not rate."""
     names = [e["name"] for e in data["engines"]]
@@ -125,7 +155,11 @@ def band_cells(data, board_id):
     for name in page_engine_names(data):
         if name in rated:
             continue
-        cells.append({"name": short_name(data, name), "sub": PIPER_LINE if name == "Piper" else None})
+        cells.append({
+            "name": short_name(data, name),
+            "sub": PIPER_LINE if name == "Piper" else None,
+            "kind": kind_of(data, name),
+        })
     return cells
 
 
@@ -152,7 +186,7 @@ def band(parts, rows):
         has_sub = any(cell["sub"] for cell, _ in row)
         x = PLOT_X0 + 4
         for cell, cw in row:
-            parts.append(f'<circle cx="{x + 2.6:.1f}" cy="{y + 4:.1f}" r="2.4" fill="none" stroke="{FAINT}" stroke-width="1"/>')
+            parts.append(f'<circle cx="{x + 2.6:.1f}" cy="{y + 4:.1f}" r="2.4" fill="none" stroke="{KIND_COLOURS[cell["kind"]]}" stroke-width="1.1"/>')
             parts.append(f'<text x="{x + 8:.1f}" y="{y + 7:.1f}" font-size="{BAND_FONT}" fill="{FAINT}">{cell["name"]}</text>')
             if cell["sub"]:
                 parts.append(f'<text x="{x + 8:.1f}" y="{y + 16:.1f}" font-size="{BAND_FONT - 0.6:.1f}" fill="{FAINT}">{cell["sub"]}</text>')
@@ -247,7 +281,7 @@ def panel(board, entries, cells):
     points = []
     for e in sorted(entries, key=lambda e: (-e["rating"]["elo"], e["price"])):
         x, y = log_x(e["price"], PRICE_MIN, PRICE_MAX), y_for(e["rating"]["elo"])
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{DOT}"/>')
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{KIND_COLOURS[e["kind"]]}"/>')
         points.append((x, y, e["label"]))
     label_points(parts, placed, points)
 
@@ -289,10 +323,10 @@ def band_cost_line(data, cells):
 
 
 def panels(data, engines, boards):
-    out = []
+    out = [legend(data)]
     for board in boards:
         entries = [
-            {"label": e["label"], "price": e["price"], "rating": e["ratings"][board["id"]]}
+            {"label": e["label"], "price": e["price"], "kind": e["kind"], "rating": e["ratings"][board["id"]]}
             for e in engines
             if board["id"] in e["ratings"]
         ]
@@ -325,7 +359,7 @@ def strip(models, kokoro_cost):
         '<title id="strip-title">Piper is not really an LLM: a small dedicated voice model</title>',
         '<desc id="strip-desc">A line with Piper marked at one end. It is a small VITS model rather than a large speech model, which is why it runs on a phone and costs nothing per character. No leaderboard scores it, so it is on no vertical axis and it is not a rating.</desc>',
         f'<line x1="14" y1="26" x2="{PLOT_X1}" y2="26" stroke="{GRID}" stroke-width="1" stroke-dasharray="2 4"/>',
-        f'<rect x="10" y="22" width="8" height="8" fill="none" stroke="{DOT}" stroke-width="1.2"/>',
+        f'<rect x="10" y="22" width="8" height="8" fill="none" stroke="{KIND_COLOURS[piper["kind"]]}" stroke-width="1.2"/>',
         f'<text x="26" y="18" font-size="9.6" fill="{TEXT}">Piper</text>',
         f'<text x="{PLOT_X1}" y="18" font-size="8.4" fill="{FAINT}" text-anchor="end">the other engines here are large models trained on speech</text>',
     ]
@@ -358,7 +392,7 @@ def open_panel(board, models, assumed):
     pad = max(12, (hi - lo) * 0.12)
     y_lo, y_hi = lo - pad, hi + pad
 
-    rows = layout_band([{"name": m["label"], "sub": PIPER_LINE if m["score"] is None else None} for m in models if m["score"] is None])
+    rows = layout_band([{"name": m["label"], "sub": PIPER_LINE if m["score"] is None else None, "kind": m["kind"]} for m in models if m["score"] is None])
     band_bottom, plot_y0, plot_y1, height = geometry(rows)
 
     def y_for(score):
@@ -396,7 +430,7 @@ def open_panel(board, models, assumed):
     placed = []
     piper = unscored[0]
     x_piper = log_x(piper["cost"], COST_MIN, COST_MAX)
-    parts.append(f'<rect x="{x_piper - 3.5:.1f}" y="{plot_y1 - 3.5:.1f}" width="7" height="7" fill="none" stroke="{DOT}" stroke-width="1.2"/>')
+    parts.append(f'<rect x="{x_piper - 3.5:.1f}" y="{plot_y1 - 3.5:.1f}" width="7" height="7" fill="none" stroke="{KIND_COLOURS[piper["kind"]]}" stroke-width="1.2"/>')
     piper_label = f'Piper {money(piper["cost"])}, no score'
     parts.append(f'<text x="{x_piper + 7:.1f}" y="{plot_y1 - 6:.1f}" font-size="7.4" fill="{TEXT}">{piper_label}</text>')
     placed.append((x_piper + 7, plot_y1 - 12, x_piper + 7 + len(piper_label) * 3.8, plot_y1 - 2))
@@ -404,10 +438,11 @@ def open_panel(board, models, assumed):
     points = []
     for m in sorted(scored, key=lambda m: (-m["score"], m["cost"])):
         x, y = log_x(m["cost"], COST_MIN, COST_MAX), y_for(m["score"])
+        colour = KIND_COLOURS[m["kind"]]
         if m["timed"]:
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{DOT}"/>')
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{colour}"/>')
         else:
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="none" stroke="{DOT}" stroke-width="1.1"/>')
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="none" stroke="{colour}" stroke-width="1.1"/>')
         points.append((x, y, f'{m["label"]} {m["score"]}'))
     label_points(parts, placed, points)
 

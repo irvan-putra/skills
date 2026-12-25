@@ -11,6 +11,8 @@
   main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   h2 .permalink { margin-left: .55rem; padding: 0 .4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #9aa1ad; font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; vertical-align: middle; }
   .table-scroll { overflow-x: auto; }
+  .legend .legend-item { display: inline-block; margin-right: .9rem; white-space: nowrap; }
+  .legend .dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .3rem; vertical-align: middle; }
   .card p code { display: inline; background: none; border: 0; padding: 0; margin: 0; color: #a8e6a1; font-size: .92em; white-space: normal; overflow-wrap: anywhere; }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .9rem; }
   th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #2a2e38; vertical-align: top; }
@@ -35,7 +37,7 @@
 <title id="strip-title">Piper is not really an LLM: a small dedicated voice model</title>
 <desc id="strip-desc">A line with Piper marked at one end. It is a small VITS model rather than a large speech model, which is why it runs on a phone and costs nothing per character. No leaderboard scores it, so it is on no vertical axis and it is not a rating.</desc>
 <line x1="14" y1="26" x2="366" y2="26" stroke="#2a2e38" stroke-width="1" stroke-dasharray="2 4"/>
-<rect x="10" y="22" width="8" height="8" fill="none" stroke="#7db4ff" stroke-width="1.2"/>
+<rect x="10" y="22" width="8" height="8" fill="none" stroke="#8fd9a8" stroke-width="1.2"/>
 <text x="26" y="18" font-size="9.6" fill="#c6cbd4">Piper</text>
 <text x="366" y="18" font-size="8.4" fill="#7d8490" text-anchor="end">the other engines here are large models trained on speech</text>
 <text x="14" y="46" font-size="8.4" fill="#7d8490">a small dedicated voice model that turns text into sound,</text>
@@ -45,17 +47,18 @@
 <p class="note">Most of the others here are large models trained on speech, and Piper is a small VITS model, which is why it runs on a phone and costs $0.0057 a million characters against $0.084 for the next cheapest measured here.</p>
   <!-- voice-strip:end -->
   <!-- voice-chart:start -->
+<p class="note legend">Colour is the kind of engine, never the score: <span class="legend-item"><span class="dot" style="background:#7db4ff"></span>a service, a provider's API you call</span> <span class="legend-item"><span class="dot" style="background:#8fd9a8"></span>an open-weight model, you run the weights yourself</span> <span class="legend-item"><span class="dot" style="background:#c9a2ff"></span>both, open weights that a hosted API also serves</span>. Filled and hollow are a different fact: a filled dot was timed here, a hollow one sits at Kokoro's measured rate. Each kind rests on the engine's own page, the weights repository for an open-weight claim and the pricing page for a service.</p>
 <p class="panel-title">Artificial Analysis, provider voice <span class="meta">(each provider's own voices, 8 sampled per model, read 25 December 2026)</span></p>
 <svg class="scatter" viewBox="0 0 380 279" role="img" aria-labelledby="panel-provider-title panel-provider-desc">
 <title id="panel-provider-title">Artificial Analysis, provider voice: Elo against price</title>
 <desc id="panel-provider-desc">8 engines rated on Artificial Analysis, provider voice, read 25 December 2026. Price per million characters across, this board's own Elo up. The dashed line is its Pareto frontier: Kokoro and Gemini TTS. Above the axis break, and outside the plotted range, sit the engines this board does not rate: Orpheus, IndexTTS, F5-TTS (E2), Piper. No rating is not a low score.</desc>
-<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">Orpheus</text>
-<circle cx="154.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="154.0" cy="12.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="159.4" y="15.0" font-size="8.2" fill="#7d8490">IndexTTS</text>
-<circle cx="209.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="209.6" cy="12.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="215.0" y="15.0" font-size="8.2" fill="#7d8490">F5-TTS (E2)</text>
-<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="108.0" y="28.0" font-size="8.2" fill="#7d8490">Piper</text>
 <text x="108.0" y="37.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
 <text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
@@ -86,9 +89,9 @@
 <circle cx="282.4" cy="130.5" r="3.6" fill="#7db4ff"/>
 <circle cx="297.7" cy="148.3" r="3.6" fill="#7db4ff"/>
 <circle cx="297.7" cy="165.3" r="3.6" fill="#7db4ff"/>
-<circle cx="108.9" cy="166.1" r="3.6" fill="#7db4ff"/>
-<circle cx="288.7" cy="180.2" r="3.6" fill="#7db4ff"/>
-<circle cx="312.4" cy="218.7" r="3.6" fill="#7db4ff"/>
+<circle cx="108.9" cy="166.1" r="3.6" fill="#c9a2ff"/>
+<circle cx="288.7" cy="180.2" r="3.6" fill="#c9a2ff"/>
+<circle cx="312.4" cy="218.7" r="3.6" fill="#c9a2ff"/>
 <text x="278.2" y="85.5" font-size="9.2" fill="#c6cbd4" text-anchor="start">Gemini TTS</text>
 <text x="347.0" y="117.8" font-size="9.2" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
 <text x="292.4" y="132.7" font-size="9.2" fill="#c6cbd4" text-anchor="start">Azure</text>
@@ -103,21 +106,21 @@
 <svg class="scatter" viewBox="0 0 380 279" role="img" aria-labelledby="panel-controlled-title panel-controlled-desc">
 <title id="panel-controlled-title">Artificial Analysis, controlled voice: Elo against price</title>
 <desc id="panel-controlled-desc">4 engines rated on Artificial Analysis, controlled voice, read 25 December 2026. Price per million characters across, this board's own Elo up. The dashed line is its Pareto frontier: Gemini TTS and ElevenLabs. Above the axis break, and outside the plotted range, sit the engines this board does not rate: Kokoro, Azure, Google Cloud, OpenAI, Orpheus, IndexTTS, F5-TTS (E2), Piper. No rating is not a low score.</desc>
-<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#c9a2ff" stroke-width="1.1"/>
 <text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">Kokoro</text>
-<circle cx="149.8" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="149.8" cy="12.0" r="2.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
 <text x="155.2" y="15.0" font-size="8.2" fill="#7d8490">Azure</text>
-<circle cx="192.8" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="192.8" cy="12.0" r="2.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
 <text x="198.2" y="15.0" font-size="8.2" fill="#7d8490">Google Cloud</text>
-<circle cx="265.2" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="265.2" cy="12.0" r="2.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
 <text x="270.6" y="15.0" font-size="8.2" fill="#7d8490">OpenAI</text>
-<circle cx="312.4" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="312.4" cy="12.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="317.8" y="15.0" font-size="8.2" fill="#7d8490">Orpheus</text>
-<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="108.0" y="28.0" font-size="8.2" fill="#7d8490">IndexTTS</text>
-<circle cx="158.2" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="158.2" cy="25.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="163.6" y="28.0" font-size="8.2" fill="#7d8490">F5-TTS (E2)</text>
-<circle cx="226.4" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="226.4" cy="25.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="231.8" y="28.0" font-size="8.2" fill="#7d8490">Piper</text>
 <text x="231.8" y="37.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
 <text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
@@ -145,8 +148,8 @@
 <circle cx="357.0" cy="83.3" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
 <circle cx="357.0" cy="83.3" r="3.6" fill="#7db4ff"/>
 <circle cx="268.2" cy="94.5" r="3.6" fill="#7db4ff"/>
-<circle cx="288.7" cy="162.3" r="3.6" fill="#7db4ff"/>
-<circle cx="312.4" cy="218.7" r="3.6" fill="#7db4ff"/>
+<circle cx="288.7" cy="162.3" r="3.6" fill="#c9a2ff"/>
+<circle cx="312.4" cy="218.7" r="3.6" fill="#c9a2ff"/>
 <text x="347.0" y="85.5" font-size="9.2" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
 <text x="278.2" y="106.7" font-size="9.2" fill="#c6cbd4" text-anchor="start">Gemini TTS</text>
 <text x="298.7" y="164.5" font-size="9.2" fill="#c6cbd4" text-anchor="start">Chatterbox</text>
@@ -157,23 +160,23 @@
 <svg class="scatter" viewBox="0 0 380 292" role="img" aria-labelledby="panel-arena-title panel-arena-desc">
 <title id="panel-arena-title">TTS Arena V2, TTS-AGI: Elo against price</title>
 <desc id="panel-arena-desc">3 engines rated on TTS Arena V2, TTS-AGI, read 23 December 2026, through Benchmark Almanac's snapshot of the arena. Price per million characters across, this board's own Elo up. The dashed line is its Pareto frontier: Kokoro and Chatterbox and ElevenLabs. Above the axis break, and outside the plotted range, sit the engines this board does not rate: XTTS-v2, Gemini TTS, Azure, Google Cloud, OpenAI, Orpheus, IndexTTS, F5-TTS (E2), Piper. No rating is not a low score.</desc>
-<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#c9a2ff" stroke-width="1.1"/>
 <text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">XTTS-v2</text>
-<circle cx="154.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="154.0" cy="12.0" r="2.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
 <text x="159.4" y="15.0" font-size="8.2" fill="#7d8490">Gemini TTS</text>
-<circle cx="218.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="218.0" cy="12.0" r="2.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
 <text x="223.4" y="15.0" font-size="8.2" fill="#7d8490">Azure</text>
-<circle cx="261.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="261.0" cy="12.0" r="2.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
 <text x="266.4" y="15.0" font-size="8.2" fill="#7d8490">Google Cloud</text>
-<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
 <text x="108.0" y="28.0" font-size="8.2" fill="#7d8490">OpenAI</text>
-<circle cx="149.8" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="149.8" cy="25.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="155.2" y="28.0" font-size="8.2" fill="#7d8490">Orpheus</text>
-<circle cx="201.2" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="201.2" cy="25.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="206.6" y="28.0" font-size="8.2" fill="#7d8490">IndexTTS</text>
-<circle cx="256.8" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="256.8" cy="25.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="262.2" y="28.0" font-size="8.2" fill="#7d8490">F5-TTS (E2)</text>
-<circle cx="102.6" cy="38.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="38.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="108.0" y="41.0" font-size="8.2" fill="#7d8490">Piper</text>
 <text x="108.0" y="50.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
 <text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
@@ -201,8 +204,8 @@
 <circle cx="288.7" cy="208.0" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
 <circle cx="357.0" cy="99.2" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
 <circle cx="357.0" cy="99.2" r="3.6" fill="#7db4ff"/>
-<circle cx="288.7" cy="208.0" r="3.6" fill="#7db4ff"/>
-<circle cx="108.9" cy="228.8" r="3.6" fill="#7db4ff"/>
+<circle cx="288.7" cy="208.0" r="3.6" fill="#c9a2ff"/>
+<circle cx="108.9" cy="228.8" r="3.6" fill="#c9a2ff"/>
 <text x="347.0" y="101.4" font-size="9.2" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
 <text x="298.7" y="210.2" font-size="9.2" fill="#c6cbd4" text-anchor="start">Chatterbox</text>
 <text x="118.9" y="231.0" font-size="9.2" fill="#c6cbd4" text-anchor="start">Kokoro</text>
@@ -216,7 +219,7 @@
 <svg class="scatter" viewBox="0 0 380 266" role="img" aria-labelledby="panel-open-title panel-open-desc">
 <title id="panel-open-title">FreeLLMArena, open models: score against rented compute</title>
 <desc id="panel-open-desc">6 open models scored on FreeLLMArena, open models, read 23 December 2026, against what a million characters cost to run on one rented vCPU. 1000 is the average voice on that board. A filled dot was timed here, a hollow one sits at the rate measured for Kokoro. Above the axis break, outside the plotted range, Piper has no score on this board: no rating is not a low score.</desc>
-<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">Piper</text>
 <text x="108.0" y="24.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
 <text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
@@ -239,14 +242,14 @@
 <text x="231" y="260" font-size="7.6" fill="#7d8490" text-anchor="middle">rented compute cost per million characters, log scale</text>
 <line x1="322.6" y1="54" x2="322.6" y2="222" stroke="#e3c573" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="318.6" y="62" font-size="7.2" fill="#e3c573" text-anchor="end">assumed: Kokoro's measured rate</text>
-<rect x="119.3" y="218.5" width="7" height="7" fill="none" stroke="#7db4ff" stroke-width="1.2"/>
+<rect x="119.3" y="218.5" width="7" height="7" fill="none" stroke="#8fd9a8" stroke-width="1.2"/>
 <text x="129.8" y="216.0" font-size="7.4" fill="#c6cbd4">Piper $0.0057, no score</text>
-<circle cx="322.6" cy="70.3" r="3.6" fill="#7db4ff"/>
-<circle cx="322.6" cy="78.6" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
-<circle cx="322.6" cy="132.8" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
-<circle cx="322.6" cy="142.5" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
-<circle cx="322.6" cy="157.4" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
-<circle cx="322.6" cy="205.7" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
+<circle cx="322.6" cy="70.3" r="3.6" fill="#c9a2ff"/>
+<circle cx="322.6" cy="78.6" r="3.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
+<circle cx="322.6" cy="132.8" r="3.4" fill="none" stroke="#c9a2ff" stroke-width="1.1"/>
+<circle cx="322.6" cy="142.5" r="3.4" fill="none" stroke="#c9a2ff" stroke-width="1.1"/>
+<circle cx="322.6" cy="157.4" r="3.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
+<circle cx="322.6" cy="205.7" r="3.4" fill="none" stroke="#8fd9a8" stroke-width="1.1"/>
 <text x="312.6" y="72.5" font-size="9.2" fill="#c6cbd4" text-anchor="end">Kokoro 1211</text>
 <text x="312.6" y="90.8" font-size="9.2" fill="#c6cbd4" text-anchor="end">Orpheus 1198</text>
 <text x="312.6" y="135.0" font-size="9.2" fill="#c6cbd4" text-anchor="end">XTTS-v2 1114</text>

@@ -44,7 +44,9 @@
      "model": "Kokoro v1.0",
      "elo": 1476
     }
-   }
+   },
+   "kind": "both",
+   "kind_evidence": "https://huggingface.co/hexgrad/Kokoro-82M"
   },
   {
    "name": "Chatterbox",
@@ -70,7 +72,9 @@
      "model": "Chatterbox",
      "elo": 1489
     }
-   }
+   },
+   "kind": "both",
+   "kind_evidence": "https://github.com/resemble-ai/chatterbox"
   },
   {
    "name": "XTTS-v2",
@@ -92,7 +96,9 @@
      "elo": 834,
      "votes": 2936
     }
-   }
+   },
+   "kind": "both",
+   "kind_evidence": "https://huggingface.co/coqui/XTTS-v2"
   },
   {
    "name": "Gemini TTS",
@@ -114,7 +120,9 @@
      "elo": 1054,
      "votes": 4238
     }
-   }
+   },
+   "kind": "service",
+   "kind_evidence": "https://ai.google.dev/gemini-api/docs/pricing"
   },
   {
    "name": "Azure Speech",
@@ -131,7 +139,9 @@
      "elo": 1158,
      "votes": 3909
     }
-   }
+   },
+   "kind": "service",
+   "kind_evidence": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/"
   },
   {
    "name": "Google Cloud Text-to-Speech",
@@ -148,7 +158,9 @@
      "elo": 1062,
      "votes": 3788
     }
-   }
+   },
+   "kind": "service",
+   "kind_evidence": "https://cloud.google.com/text-to-speech/pricing"
   },
   {
    "name": "OpenAI TTS",
@@ -165,7 +177,9 @@
      "elo": 1109,
      "votes": 4301
     }
-   }
+   },
+   "kind": "service",
+   "kind_evidence": "https://platform.openai.com/docs/pricing"
   },
   {
    "name": "ElevenLabs",
@@ -191,7 +205,9 @@
      "model": "Eleven v3",
      "elo": 1557
     }
-   }
+   },
+   "kind": "service",
+   "kind_evidence": "https://elevenlabs.io/pricing"
   }
  ],
  "missing": [
@@ -241,7 +257,9 @@
    "score": 1211,
    "pm": 4,
    "votes": "34K",
-   "throughput": 29.6
+   "throughput": 29.6,
+   "kind": "both",
+   "kind_evidence": "https://huggingface.co/hexgrad/Kokoro-82M"
   },
   {
    "name": "Orpheus TTS",
@@ -249,7 +267,9 @@
    "score": 1198,
    "pm": 5,
    "votes": "19K",
-   "throughput": null
+   "throughput": null,
+   "kind": "open",
+   "kind_evidence": "https://github.com/canopyai/Orpheus-TTS"
   },
   {
    "name": "XTTS-v2",
@@ -257,7 +277,9 @@
    "score": 1114,
    "pm": 7,
    "votes": "11K",
-   "throughput": null
+   "throughput": null,
+   "kind": "both",
+   "kind_evidence": "https://huggingface.co/coqui/XTTS-v2"
   },
   {
    "name": "Chatterbox",
@@ -265,7 +287,9 @@
    "score": 1099,
    "pm": 10,
    "votes": "6K",
-   "throughput": null
+   "throughput": null,
+   "kind": "both",
+   "kind_evidence": "https://github.com/resemble-ai/chatterbox"
   },
   {
    "name": "IndexTTS-2.5",
@@ -273,7 +297,9 @@
    "score": 1076,
    "pm": 16,
    "votes": "2K",
-   "throughput": null
+   "throughput": null,
+   "kind": "open",
+   "kind_evidence": "https://github.com/index-tts/index-tts"
   },
   {
    "name": "F5-TTS",
@@ -281,7 +307,9 @@
    "score": 1001,
    "pm": 5,
    "votes": "20K",
-   "throughput": null
+   "throughput": null,
+   "kind": "open",
+   "kind_evidence": "https://github.com/SWivid/F5-TTS"
   },
   {
    "name": "Piper",
@@ -290,7 +318,13 @@
    "pm": null,
    "votes": null,
    "throughput": 433,
-   "size_mb": 63
+   "size_mb": 63,
+   "kind": "open",
+   "kind_evidence": "https://github.com/OHF-Voice/piper1-gpl"
   }
- ]
+ ],
+ "kinds": {
+  "note": "What each engine is: service is a provider's API you call, open is weights you run yourself, both is an open-weight model that a hosted API also serves. Each kind is grounded on that engine's own page, the weights repository for an open-weight claim and the pricing page for a service, and both are linked from the engine's card below.",
+  "legend": "colour is the kind of engine, never the score"
+ }
 }
