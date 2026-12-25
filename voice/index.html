@@ -26,6 +26,77 @@
   <h1>Text to Speech</h1>
   <p class="sub">Engines you run on your own machine and services you call per character. Each entry says whether it runs offline, whether it speaks Indonesian, and what it costs. Starts with Piper, then the ones built to sound more alive than a read-aloud voice.</p>
 
+  <h2 id="price-and-elo">Price against Elo <span class="meta">(blind listening votes, one board)</span><button class="permalink" type="button" data-section="price-and-elo" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Each dot is one engine, placed by the price per million characters and by the Elo that <a href="https://artificialanalysis.ai/text-to-speech/leaderboard">Artificial Analysis's text to speech leaderboard</a> publishes for it, both read on 25 December 2026. The Elo comes from blind pairwise votes on English prompts: listeners hear the same line from two models and pick the one that sounds more human. That is not the same question as which voice is more expressive, and it says nothing about any language but English.</p>
+  <!-- voice-chart:start -->
+<svg class="scatter" viewBox="0 0 380 312" role="img" aria-labelledby="scatter-title scatter-desc">
+<title id="scatter-title">Price per million characters against Elo from blind listening votes</title>
+<desc id="scatter-desc">8 engines placed by price per million characters and by Elo on Artificial Analysis text to speech leaderboard. The dashed line is the Pareto frontier: Kokoro-82M and Gemini TTS and ElevenLabs. Piper F5-TTS Orpheus TTS IndexTTS-2.5 are not plotted because the board does not rate them.</desc>
+<line x1="112" y1="258.4" x2="366" y2="258.4" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="106" y="261.4" font-size="8" fill="#7d8490" text-anchor="end">900</text>
+<line x1="112" y1="210.7" x2="366" y2="210.7" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="106" y="213.7" font-size="8" fill="#7d8490" text-anchor="end">1000</text>
+<line x1="112" y1="162.9" x2="366" y2="162.9" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="106" y="165.9" font-size="8" fill="#7d8490" text-anchor="end">1100</text>
+<line x1="112" y1="115.2" x2="366" y2="115.2" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="106" y="118.2" font-size="8" fill="#7d8490" text-anchor="end">1200</text>
+<line x1="112" y1="67.4" x2="366" y2="67.4" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="106" y="70.4" font-size="8" fill="#7d8490" text-anchor="end">1300</text>
+<text x="106" y="26" font-size="7.4" fill="#7d8490" text-anchor="end">Elo</text>
+<line x1="112.0" y1="34" x2="112.0" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="112.0" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$0.5</text>
+<line x1="150.2" y1="34" x2="150.2" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="150.2" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$1</text>
+<line x1="239.0" y1="34" x2="239.0" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="239.0" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$5</text>
+<line x1="277.2" y1="34" x2="277.2" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="277.2" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$10</text>
+<line x1="366.0" y1="34" x2="366.0" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="366.0" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$50</text>
+<text x="239" y="304" font-size="7.4" fill="#7d8490" text-anchor="middle">cost per million characters, log scale</text>
+<polyline points="126.5,182.0 304.8,73.2 353.7,46.4" fill="none" stroke="#e3c573" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="126.5" cy="182.0" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="304.8" cy="73.2" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="353.7" cy="46.4" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="353.7" cy="46.4" r="3.6" fill="#7db4ff"/>
+<text x="347.7" y="48.6" font-size="9.6" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
+<circle cx="304.8" cy="73.2" r="3.6" fill="#7db4ff"/>
+<text x="310.8" y="75.4" font-size="9.6" fill="#c6cbd4" text-anchor="start">Gemini TTS</text>
+<circle cx="320.7" cy="135.2" r="3.6" fill="#7db4ff"/>
+<text x="314.7" y="137.4" font-size="9.6" fill="#c6cbd4" text-anchor="end">Azure Speech</text>
+<circle cx="337.8" cy="158.6" r="3.6" fill="#7db4ff"/>
+<text x="331.8" y="160.8" font-size="9.6" fill="#c6cbd4" text-anchor="end">OpenAI TTS</text>
+<circle cx="337.8" cy="181.1" r="3.6" fill="#7db4ff"/>
+<text x="331.8" y="183.3" font-size="9.6" fill="#c6cbd4" text-anchor="end">Google Cloud</text>
+<circle cx="126.5" cy="182.0" r="3.6" fill="#7db4ff"/>
+<text x="132.5" y="184.2" font-size="9.6" fill="#c6cbd4" text-anchor="start">Kokoro-82M</text>
+<circle cx="327.8" cy="200.7" r="3.6" fill="#7db4ff"/>
+<text x="321.8" y="202.9" font-size="9.6" fill="#c6cbd4" text-anchor="end">Chatterbox</text>
+<circle cx="354.3" cy="251.3" r="3.6" fill="#7db4ff"/>
+<text x="348.3" y="253.5" font-size="9.6" fill="#c6cbd4" text-anchor="end">XTTS-v2</text>
+</svg>
+<p class="note">Not plotted: Piper, F5-TTS, Orpheus TTS, IndexTTS-2.5. The board does not rate them, and a rating from another board would sit on a different scale.</p>
+<!-- voice-chart:end -->
+  <p class="note">The dashed line is the Pareto frontier: the engines nothing on this board beats on both axes at once, so anything off the line costs more than a point on it for no better rating. Price and rating both come from that one board, which is why they cannot drift apart here.</p>
+  <p class="note">The table below is the second fact, not an axis: how many of four intonation controls each engine exposes, counted from its own documentation. Controls offered are not a listening verdict, and the Elo above is the closest thing on this page to one.</p>
+  <!-- voice-levers:start -->
+<div class="table-scroll">
+<table class="levers">
+<thead><tr><th>Engine</th><th>Board model</th><th>Elo</th><th>$ per 1M characters</th><th>Votes</th><th>Direction</th><th>Pitch, rate, pause</th><th>Reference clip</th><th>Sampling</th><th>Score</th><th>What it rests on</th></tr></thead>
+<tbody>
+<tr><td>Kokoro-82M</td><td>Kokoro 82M v1.0</td><td>1060</td><td>$0.65</td><td>5,800</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td>1 of 4</td><td>StyleTTS 2 architecture; speed only, no pitch or pause control.</td></tr>
+<tr><td>Chatterbox</td><td>Chatterbox</td><td>1021</td><td>$25.00</td><td>4,972</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>3 of 4</td><td>Exaggeration dial and paralinguistic tags; 0.5B Llama backbone; audio prompt for the voice.</td></tr>
+<tr><td>XTTS-v2</td><td>XTTS v2</td><td>915</td><td>$40.44</td><td>2,877</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>2 of 4</td><td>Autoregressive GPT decoder; clones from a 6-second clip.</td></tr>
+<tr><td>Gemini TTS</td><td>Gemini 3.8 Flash TTS</td><td>1288</td><td>$16.49</td><td>4,859</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>Style instructions per line of text; voice replication IDs. Prosody generation not published.</td></tr>
+<tr><td>Azure Speech</td><td>Azure HD 2.5</td><td>1158</td><td>$22.00</td><td>3,909</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>3 of 4</td><td>SSML styles, SSML prosody and breaks, custom neural voice. Prosody generation not published.</td></tr>
+<tr><td>Google Cloud Text-to-Speech</td><td>Chirp 3: HD</td><td>1062</td><td>$30.00</td><td>3,788</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>SSML prosody and breaks; instant custom voice. No style tags. Prosody generation not published.</td></tr>
+<tr><td>OpenAI TTS</td><td>TTS-1 HD</td><td>1109</td><td>$30.00</td><td>4,301</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>Plain-language instructions for tone; custom voices. Prosody generation not published.</td></tr>
+<tr><td>ElevenLabs</td><td>Eleven v4 Turbo</td><td>1344</td><td>$40.00</td><td>3,593</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>v3 and v4 audio tags; instant and professional cloning. No pitch control; prosody generation not published.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- voice-levers:end -->
+
   <h2 id="piper">Piper <span class="meta">(the pick for offline)</span><button class="permalink" type="button" data-section="piper" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p class="note">Small VITS voices exported to ONNX, phonemized with <a href="https://github.com/espeak-ng/espeak-ng">espeak-ng</a>, run on the CPU. The engine is a Python package plus a voice file, and nothing leaves the machine.</p>
   <div class="grid">

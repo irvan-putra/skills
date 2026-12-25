@@ -1,0 +1,33 @@
+name: Check the voice chart
+
+# The chart and the levers table on the voice page are generated from voice/engines.json.
+# This fails when the page and the data disagree, so the numbers on the page are always the
+# numbers in the file, and a hand edit cannot quietly change one without the other.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'voice/**'
+      - 'tools/build_voice_chart.py'
+      - 'tools/check_voice_chart.py'
+      - '.github/workflows/check-voice-chart.yml'
+  pull_request:
+    paths:
+      - 'voice/**'
+      - 'tools/build_voice_chart.py'
+      - 'tools/check_voice_chart.py'
+      - '.github/workflows/check-voice-chart.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voice-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Check the chart and the table match the data
+        run: python3 tools/check_voice_chart.py

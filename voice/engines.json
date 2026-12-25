@@ -1,0 +1,130 @@
+{
+ "note": "Price and Elo for the chart at the top of voice/index.html, read from one board on one date so the two axes cannot drift apart. Every number here is Artificial Analysis's: its Elo from blind listening votes, and the price per million characters it publishes beside each model. The four levers are kept as a secondary fact in the table, not as an axis.",
+ "board": {
+  "name": "Artificial Analysis text to speech leaderboard",
+  "url": "https://artificialanalysis.ai/text-to-speech/leaderboard",
+  "read": "25 December 2026"
+ },
+ "other_board": {
+  "name": "TTS Arena V2 by TTS-AGI",
+  "url": "https://tts-agi-tts-arena-v2.hf.space/",
+  "note": "A second board with its own Elo scale. The two are not comparable, so this chart uses Artificial Analysis alone."
+ },
+ "engines": [
+  {
+   "name": "Kokoro-82M",
+   "model": "Kokoro 82M v1.0",
+   "elo": 1060,
+   "price": 0.65,
+   "votes": 5800,
+   "direction": false,
+   "prosody": false,
+   "reference": false,
+   "sampling": true,
+   "evidence": "StyleTTS 2 architecture; speed only, no pitch or pause control."
+  },
+  {
+   "name": "Chatterbox",
+   "model": "Chatterbox",
+   "elo": 1021,
+   "price": 25.0,
+   "votes": 4972,
+   "direction": true,
+   "prosody": false,
+   "reference": true,
+   "sampling": true,
+   "evidence": "Exaggeration dial and paralinguistic tags; 0.5B Llama backbone; audio prompt for the voice."
+  },
+  {
+   "name": "XTTS-v2",
+   "model": "XTTS v2",
+   "elo": 915,
+   "price": 40.44,
+   "votes": 2877,
+   "direction": false,
+   "prosody": false,
+   "reference": true,
+   "sampling": true,
+   "evidence": "Autoregressive GPT decoder; clones from a 6-second clip."
+  },
+  {
+   "name": "Gemini TTS",
+   "model": "Gemini 3.8 Flash TTS",
+   "elo": 1288,
+   "price": 16.49,
+   "votes": 4859,
+   "direction": true,
+   "prosody": false,
+   "reference": true,
+   "sampling": false,
+   "evidence": "Style instructions per line of text; voice replication IDs. Prosody generation not published."
+  },
+  {
+   "name": "Azure Speech",
+   "model": "Azure HD 2.5",
+   "elo": 1158,
+   "price": 22.0,
+   "votes": 3909,
+   "direction": true,
+   "prosody": true,
+   "reference": true,
+   "sampling": false,
+   "evidence": "SSML styles, SSML prosody and breaks, custom neural voice. Prosody generation not published."
+  },
+  {
+   "name": "Google Cloud Text-to-Speech",
+   "model": "Chirp 3: HD",
+   "elo": 1062,
+   "price": 30.0,
+   "votes": 3788,
+   "direction": false,
+   "prosody": true,
+   "reference": true,
+   "sampling": false,
+   "evidence": "SSML prosody and breaks; instant custom voice. No style tags. Prosody generation not published.",
+   "label": "Google Cloud"
+  },
+  {
+   "name": "OpenAI TTS",
+   "model": "TTS-1 HD",
+   "elo": 1109,
+   "price": 30.0,
+   "votes": 4301,
+   "direction": true,
+   "prosody": false,
+   "reference": true,
+   "sampling": false,
+   "evidence": "Plain-language instructions for tone; custom voices. Prosody generation not published."
+  },
+  {
+   "name": "ElevenLabs",
+   "model": "Eleven v4 Turbo",
+   "elo": 1344,
+   "price": 40.0,
+   "votes": 3593,
+   "direction": true,
+   "prosody": false,
+   "reference": true,
+   "sampling": false,
+   "evidence": "v3 and v4 audio tags; instant and professional cloning. No pitch control; prosody generation not published."
+  }
+ ],
+ "missing": [
+  {
+   "name": "Piper",
+   "why": "not on the board"
+  },
+  {
+   "name": "F5-TTS",
+   "why": "not on the board"
+  },
+  {
+   "name": "Orpheus TTS",
+   "why": "not on the board"
+  },
+  {
+   "name": "IndexTTS-2.5",
+   "why": "not on the board"
+  }
+ ]
+}
