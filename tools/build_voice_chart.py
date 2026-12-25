@@ -255,6 +255,39 @@ def panel(board, entries, cells):
     return "\n".join(parts)
 
 
+def join_words(items):
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def band_cost_line(data, cells):
+    """One line under a band: the cost to run where it was measured, the published price where
+    the engine is hosted, and 'not measured' for the rest, with the status of every number."""
+    rate = data["compute"]["rate_per_hour"]
+    measured = {m["label"]: cost_per_million(m["throughput"], rate) for m in data["open_models"] if m.get("throughput")}
+    published = {e["label"]: e["price"] for e in data["engines"]}
+    timed, priced, untimed = [], [], []
+    for cell in cells:
+        name = cell["name"]
+        if name in measured:
+            timed.append(f'{name} {money(measured[name])}')
+        elif name in published:
+            priced.append(f'{name} ${published[name]:g}')
+        else:
+            untimed.append(name)
+    groups = []
+    if timed:
+        groups.append(f'{join_words(timed)}, measured here on one rented vCPU')
+    if priced:
+        groups.append(f'{join_words(priced)}, the published price per million characters')
+    if untimed:
+        groups.append(f'{join_words(untimed)} not measured')
+    return f'<p class="note">Cost of a million characters, for the engines in the band above: {"; ".join(groups)}.</p>'
+
+
 def panels(data, engines, boards):
     out = []
     for board in boards:
@@ -268,6 +301,8 @@ def panels(data, engines, boards):
         cells = band_cells(data, board["id"])
         out.append(f'<p class="panel-title">{board["name"]} <span class="meta">({board["note"]}, read {board["read"]})</span></p>')
         out.append(panel(board, entries, cells))
+        if cells:
+            out.append(band_cost_line(data, cells))
     if data["missing"]:
         names = ", ".join(m["name"] for m in data["missing"])
         out.append(
