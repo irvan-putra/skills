@@ -26,76 +26,275 @@
   <h1>Text to Speech</h1>
   <p class="sub">Engines you run on your own machine and services you call per character. Each entry says whether it runs offline, whether it speaks Indonesian, and what it costs. Starts with Piper, then the ones built to sound more alive than a read-aloud voice.</p>
 
-  <h2 id="price-and-elo">Price against Elo <span class="meta">(blind listening votes, one board)</span><button class="permalink" type="button" data-section="price-and-elo" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
-  <p class="note">Each dot is one engine, placed by the price per million characters and by the Elo that <a href="https://artificialanalysis.ai/text-to-speech/leaderboard">Artificial Analysis's text to speech leaderboard</a> publishes for it, both read on 25 December 2026. The Elo comes from blind pairwise votes on English prompts: listeners hear the same line from two models and pick the one that sounds more human. That is not the same question as which voice is more expressive, and it says nothing about any language but English.</p>
-  <!-- voice-chart:start -->
-<svg class="scatter" viewBox="0 0 380 312" role="img" aria-labelledby="scatter-title scatter-desc">
-<title id="scatter-title">Price per million characters against Elo from blind listening votes</title>
-<desc id="scatter-desc">8 engines placed by price per million characters and by Elo on Artificial Analysis text to speech leaderboard. The dashed line is the Pareto frontier: Kokoro-82M and Gemini TTS and ElevenLabs. Piper F5-TTS Orpheus TTS IndexTTS-2.5 are not plotted because the board does not rate them.</desc>
-<line x1="112" y1="258.4" x2="366" y2="258.4" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="106" y="261.4" font-size="8" fill="#7d8490" text-anchor="end">900</text>
-<line x1="112" y1="210.7" x2="366" y2="210.7" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="106" y="213.7" font-size="8" fill="#7d8490" text-anchor="end">1000</text>
-<line x1="112" y1="162.9" x2="366" y2="162.9" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="106" y="165.9" font-size="8" fill="#7d8490" text-anchor="end">1100</text>
-<line x1="112" y1="115.2" x2="366" y2="115.2" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="106" y="118.2" font-size="8" fill="#7d8490" text-anchor="end">1200</text>
-<line x1="112" y1="67.4" x2="366" y2="67.4" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="106" y="70.4" font-size="8" fill="#7d8490" text-anchor="end">1300</text>
-<text x="106" y="26" font-size="7.4" fill="#7d8490" text-anchor="end">Elo</text>
-<line x1="112.0" y1="34" x2="112.0" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="112.0" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$0.5</text>
-<line x1="150.2" y1="34" x2="150.2" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="150.2" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$1</text>
-<line x1="239.0" y1="34" x2="239.0" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="239.0" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$5</text>
-<line x1="277.2" y1="34" x2="277.2" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="277.2" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$10</text>
-<line x1="366.0" y1="34" x2="366.0" y2="268" stroke="#2a2e38" stroke-width="0.5"/>
-<text x="366.0" y="280" font-size="8" fill="#7d8490" text-anchor="middle">$50</text>
-<text x="239" y="304" font-size="7.4" fill="#7d8490" text-anchor="middle">cost per million characters, log scale</text>
-<polyline points="126.5,182.0 304.8,73.2 353.7,46.4" fill="none" stroke="#e3c573" stroke-width="1.2" stroke-dasharray="4 3"/>
-<circle cx="126.5" cy="182.0" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
-<circle cx="304.8" cy="73.2" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
-<circle cx="353.7" cy="46.4" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
-<circle cx="353.7" cy="46.4" r="3.6" fill="#7db4ff"/>
-<text x="347.7" y="48.6" font-size="9.6" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
-<circle cx="304.8" cy="73.2" r="3.6" fill="#7db4ff"/>
-<text x="310.8" y="75.4" font-size="9.6" fill="#c6cbd4" text-anchor="start">Gemini TTS</text>
-<circle cx="320.7" cy="135.2" r="3.6" fill="#7db4ff"/>
-<text x="314.7" y="137.4" font-size="9.6" fill="#c6cbd4" text-anchor="end">Azure Speech</text>
-<circle cx="337.8" cy="158.6" r="3.6" fill="#7db4ff"/>
-<text x="331.8" y="160.8" font-size="9.6" fill="#c6cbd4" text-anchor="end">OpenAI TTS</text>
-<circle cx="337.8" cy="181.1" r="3.6" fill="#7db4ff"/>
-<text x="331.8" y="183.3" font-size="9.6" fill="#c6cbd4" text-anchor="end">Google Cloud</text>
-<circle cx="126.5" cy="182.0" r="3.6" fill="#7db4ff"/>
-<text x="132.5" y="184.2" font-size="9.6" fill="#c6cbd4" text-anchor="start">Kokoro-82M</text>
-<circle cx="327.8" cy="200.7" r="3.6" fill="#7db4ff"/>
-<text x="321.8" y="202.9" font-size="9.6" fill="#c6cbd4" text-anchor="end">Chatterbox</text>
-<circle cx="354.3" cy="251.3" r="3.6" fill="#7db4ff"/>
-<text x="348.3" y="253.5" font-size="9.6" fill="#c6cbd4" text-anchor="end">XTTS-v2</text>
+  <h2 id="price-and-elo">Price and score, board by board <span class="meta">(each board on its own scale, none averaged)</span><button class="permalink" type="button" data-section="price-and-elo" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Three boards, three panels, the same price axis on each and each board's own Elo up the side, then a fourth panel for the open models on their own score and their own cost axis. An Elo only means something against the other models in its own board, so nothing here is compared across boards or averaged between them: read one panel at a time. Above each plot, past a break in the axis, sit the engines that board does not rate: no rating is not a low score.</p>
+  <p class="note">The price is the per-million-character price <a href="https://artificialanalysis.ai/text-to-speech/leaderboard">Artificial Analysis</a> publishes for that model, the same on every panel, because the arena publishes none. Its <a href="https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice">controlled voice board</a> runs every model on the same eight cloned voices so the voice does not decide the result, and its <a href="https://artificialanalysis.ai/text-to-speech/methodology">methodology page</a> says how the Elo is fitted. <a href="https://tts-agi-tts-arena-v2.hf.space/">TTS Arena V2</a> is the independent one, read on 23 December 2026 through Benchmark Almanac's snapshot of it.</p>
+  <!-- voice-strip:start -->
+<p class="panel-title">Piper is not really an LLM <span class="meta">(a small dedicated voice model, not a large speech model)</span></p>
+<svg class="scatter" viewBox="0 0 380 74" role="img" aria-labelledby="strip-title strip-desc">
+<title id="strip-title">Piper is not really an LLM: a small dedicated voice model</title>
+<desc id="strip-desc">A line with Piper marked at one end. It is a small VITS model rather than a large speech model, which is why it runs on a phone and costs nothing per character. No leaderboard scores it, so it is on no vertical axis and it is not a rating.</desc>
+<line x1="14" y1="26" x2="366" y2="26" stroke="#2a2e38" stroke-width="1" stroke-dasharray="2 4"/>
+<rect x="10" y="22" width="8" height="8" fill="none" stroke="#7db4ff" stroke-width="1.2"/>
+<text x="26" y="18" font-size="9.6" fill="#c6cbd4">Piper</text>
+<text x="366" y="18" font-size="8.4" fill="#7d8490" text-anchor="end">the other engines here are large models trained on speech</text>
+<text x="14" y="46" font-size="8.4" fill="#7d8490">a small dedicated voice model that turns text into sound,</text>
+<text x="14" y="58" font-size="8.4" fill="#7d8490">not a large model trained on speech; it runs on a phone or a cheap CPU,</text>
+<text x="14" y="70" font-size="8.4" fill="#7d8490">and there is nothing to pay per character.</text>
 </svg>
-<p class="note">Not plotted: Piper, F5-TTS, Orpheus TTS, IndexTTS-2.5. The board does not rate them, and a rating from another board would sit on a different scale.</p>
-<!-- voice-chart:end -->
-  <p class="note">The dashed line is the Pareto frontier: the engines nothing on this board beats on both axes at once, so anything off the line costs more than a point on it for no better rating. Price and rating both come from that one board, which is why they cannot drift apart here.</p>
-  <p class="note">The table below is the second fact, not an axis: how many of four intonation controls each engine exposes, counted from its own documentation. Controls offered are not a listening verdict, and the Elo above is the closest thing on this page to one.</p>
-  <!-- voice-levers:start -->
+<p class="note">Most of the others here are large models trained on speech, and Piper is a small VITS model, which is why it runs on a phone and costs $0.0057 a million characters against $0.084 for the next cheapest measured here.</p>
+  <!-- voice-strip:end -->
+  <!-- voice-chart:start -->
+<p class="panel-title">Artificial Analysis, provider voice <span class="meta">(each provider's own voices, 8 sampled per model, read 25 December 2026)</span></p>
+<svg class="scatter" viewBox="0 0 380 279" role="img" aria-labelledby="panel-provider-title panel-provider-desc">
+<title id="panel-provider-title">Artificial Analysis, provider voice: Elo against price</title>
+<desc id="panel-provider-desc">8 engines rated on Artificial Analysis, provider voice, read 25 December 2026. Price per million characters across, this board's own Elo up. The dashed line is its Pareto frontier: Kokoro and Gemini TTS. Above the axis break, and outside the plotted range, sit the engines this board does not rate: Orpheus, IndexTTS, F5-TTS (E2), Piper. No rating is not a low score.</desc>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">Orpheus</text>
+<circle cx="154.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="159.4" y="15.0" font-size="8.2" fill="#7d8490">IndexTTS</text>
+<circle cx="209.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="215.0" y="15.0" font-size="8.2" fill="#7d8490">F5-TTS (E2)</text>
+<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="28.0" font-size="8.2" fill="#7d8490">Piper</text>
+<text x="108.0" y="37.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
+<text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
+<line x1="96" y1="45.0" x2="96" y2="52.0" stroke="#2a2e38" stroke-width="0.8"/>
+<line x1="92.5" y1="56.5" x2="99.5" y2="52.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="92.5" y1="61.5" x2="99.5" y2="57.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="96" y1="62.0" x2="96" y2="235.0" stroke="#3b424f" stroke-width="0.8"/>
+<line x1="96" y1="235.0" x2="366" y2="235.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="238.0" font-size="8" fill="#7d8490" text-anchor="end">870</text>
+<line x1="96" y1="151.0" x2="366" y2="151.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="154.0" font-size="8" fill="#7d8490" text-anchor="end">1102</text>
+<line x1="96" y1="67.0" x2="366" y2="67.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="70.0" font-size="8" fill="#7d8490" text-anchor="end">1333</text>
+<line x1="96.0" y1="67" x2="96.0" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="96.0" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$0.5</text>
+<line x1="164.3" y1="67" x2="164.3" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="164.3" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$2</text>
+<line x1="243.6" y1="67" x2="243.6" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="243.6" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$10</text>
+<line x1="357.0" y1="67" x2="357.0" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="357.0" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$100</text>
+<text x="231" y="273" font-size="7.6" fill="#7d8490" text-anchor="middle">cost per million characters, log scale</text>
+<polyline points="108.9,166.1 268.2,83.3" fill="none" stroke="#e3c573" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="108.9" cy="166.1" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="268.2" cy="83.3" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="268.2" cy="83.3" r="3.6" fill="#7db4ff"/>
+<circle cx="357.0" cy="115.6" r="3.6" fill="#7db4ff"/>
+<circle cx="282.4" cy="130.5" r="3.6" fill="#7db4ff"/>
+<circle cx="297.7" cy="148.3" r="3.6" fill="#7db4ff"/>
+<circle cx="297.7" cy="165.3" r="3.6" fill="#7db4ff"/>
+<circle cx="108.9" cy="166.1" r="3.6" fill="#7db4ff"/>
+<circle cx="288.7" cy="180.2" r="3.6" fill="#7db4ff"/>
+<circle cx="312.4" cy="218.7" r="3.6" fill="#7db4ff"/>
+<text x="278.2" y="85.5" font-size="9.2" fill="#c6cbd4" text-anchor="start">Gemini TTS</text>
+<text x="347.0" y="117.8" font-size="9.2" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
+<text x="292.4" y="132.7" font-size="9.2" fill="#c6cbd4" text-anchor="start">Azure</text>
+<text x="307.7" y="150.5" font-size="9.2" fill="#c6cbd4" text-anchor="start">OpenAI</text>
+<text x="307.7" y="167.5" font-size="9.2" fill="#c6cbd4" text-anchor="start">Google Cloud</text>
+<text x="118.9" y="168.3" font-size="9.2" fill="#c6cbd4" text-anchor="start">Kokoro</text>
+<text x="298.7" y="182.4" font-size="9.2" fill="#c6cbd4" text-anchor="start">Chatterbox</text>
+<text x="322.4" y="220.9" font-size="9.2" fill="#c6cbd4" text-anchor="start">XTTS-v2</text>
+</svg>
+<p class="panel-title">Artificial Analysis, controlled voice <span class="meta">(every model on the same 8 cloned voices, so the voice does not decide the result, read 25 December 2026)</span></p>
+<svg class="scatter" viewBox="0 0 380 279" role="img" aria-labelledby="panel-controlled-title panel-controlled-desc">
+<title id="panel-controlled-title">Artificial Analysis, controlled voice: Elo against price</title>
+<desc id="panel-controlled-desc">4 engines rated on Artificial Analysis, controlled voice, read 25 December 2026. Price per million characters across, this board's own Elo up. The dashed line is its Pareto frontier: Gemini TTS and ElevenLabs. Above the axis break, and outside the plotted range, sit the engines this board does not rate: Kokoro, Azure, Google Cloud, OpenAI, Orpheus, IndexTTS, F5-TTS (E2), Piper. No rating is not a low score.</desc>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">Kokoro</text>
+<circle cx="149.8" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="155.2" y="15.0" font-size="8.2" fill="#7d8490">Azure</text>
+<circle cx="192.8" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="198.2" y="15.0" font-size="8.2" fill="#7d8490">Google Cloud</text>
+<circle cx="265.2" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="270.6" y="15.0" font-size="8.2" fill="#7d8490">OpenAI</text>
+<circle cx="312.4" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="317.8" y="15.0" font-size="8.2" fill="#7d8490">Orpheus</text>
+<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="28.0" font-size="8.2" fill="#7d8490">IndexTTS</text>
+<circle cx="158.2" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="163.6" y="28.0" font-size="8.2" fill="#7d8490">F5-TTS (E2)</text>
+<circle cx="226.4" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="231.8" y="28.0" font-size="8.2" fill="#7d8490">Piper</text>
+<text x="231.8" y="37.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
+<text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
+<line x1="96" y1="45.0" x2="96" y2="52.0" stroke="#2a2e38" stroke-width="0.8"/>
+<line x1="92.5" y1="56.5" x2="99.5" y2="52.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="92.5" y1="61.5" x2="99.5" y2="57.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="96" y1="62.0" x2="96" y2="235.0" stroke="#3b424f" stroke-width="0.8"/>
+<line x1="96" y1="235.0" x2="366" y2="235.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="238.0" font-size="8" fill="#7d8490" text-anchor="end">805</text>
+<line x1="96" y1="151.0" x2="366" y2="151.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="154.0" font-size="8" fill="#7d8490" text-anchor="end">954</text>
+<line x1="96" y1="67.0" x2="366" y2="67.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="70.0" font-size="8" fill="#7d8490" text-anchor="end">1103</text>
+<line x1="96.0" y1="67" x2="96.0" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="96.0" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$0.5</text>
+<line x1="164.3" y1="67" x2="164.3" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="164.3" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$2</text>
+<line x1="243.6" y1="67" x2="243.6" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="243.6" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$10</text>
+<line x1="357.0" y1="67" x2="357.0" y2="235" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="357.0" y="246" font-size="8" fill="#7d8490" text-anchor="middle">$100</text>
+<text x="231" y="273" font-size="7.6" fill="#7d8490" text-anchor="middle">cost per million characters, log scale</text>
+<polyline points="268.2,94.5 357.0,83.3" fill="none" stroke="#e3c573" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="268.2" cy="94.5" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="357.0" cy="83.3" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="357.0" cy="83.3" r="3.6" fill="#7db4ff"/>
+<circle cx="268.2" cy="94.5" r="3.6" fill="#7db4ff"/>
+<circle cx="288.7" cy="162.3" r="3.6" fill="#7db4ff"/>
+<circle cx="312.4" cy="218.7" r="3.6" fill="#7db4ff"/>
+<text x="347.0" y="85.5" font-size="9.2" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
+<text x="278.2" y="106.7" font-size="9.2" fill="#c6cbd4" text-anchor="start">Gemini TTS</text>
+<text x="298.7" y="164.5" font-size="9.2" fill="#c6cbd4" text-anchor="start">Chatterbox</text>
+<text x="322.4" y="220.9" font-size="9.2" fill="#c6cbd4" text-anchor="start">XTTS-v2</text>
+</svg>
+<p class="panel-title">TTS Arena V2, TTS-AGI <span class="meta">(an independent open arena: blind votes, its own Elo, no prices, read 23 December 2026, through Benchmark Almanac's snapshot of the arena)</span></p>
+<svg class="scatter" viewBox="0 0 380 292" role="img" aria-labelledby="panel-arena-title panel-arena-desc">
+<title id="panel-arena-title">TTS Arena V2, TTS-AGI: Elo against price</title>
+<desc id="panel-arena-desc">3 engines rated on TTS Arena V2, TTS-AGI, read 23 December 2026, through Benchmark Almanac's snapshot of the arena. Price per million characters across, this board's own Elo up. The dashed line is its Pareto frontier: Kokoro and Chatterbox and ElevenLabs. Above the axis break, and outside the plotted range, sit the engines this board does not rate: XTTS-v2, Gemini TTS, Azure, Google Cloud, OpenAI, Orpheus, IndexTTS, F5-TTS (E2), Piper. No rating is not a low score.</desc>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">XTTS-v2</text>
+<circle cx="154.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="159.4" y="15.0" font-size="8.2" fill="#7d8490">Gemini TTS</text>
+<circle cx="218.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="223.4" y="15.0" font-size="8.2" fill="#7d8490">Azure</text>
+<circle cx="261.0" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="266.4" y="15.0" font-size="8.2" fill="#7d8490">Google Cloud</text>
+<circle cx="102.6" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="28.0" font-size="8.2" fill="#7d8490">OpenAI</text>
+<circle cx="149.8" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="155.2" y="28.0" font-size="8.2" fill="#7d8490">Orpheus</text>
+<circle cx="201.2" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="206.6" y="28.0" font-size="8.2" fill="#7d8490">IndexTTS</text>
+<circle cx="256.8" cy="25.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="262.2" y="28.0" font-size="8.2" fill="#7d8490">F5-TTS (E2)</text>
+<circle cx="102.6" cy="38.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="41.0" font-size="8.2" fill="#7d8490">Piper</text>
+<text x="108.0" y="50.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
+<text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
+<line x1="96" y1="58.0" x2="96" y2="65.0" stroke="#2a2e38" stroke-width="0.8"/>
+<line x1="92.5" y1="69.5" x2="99.5" y2="65.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="92.5" y1="74.5" x2="99.5" y2="70.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="96" y1="75.0" x2="96" y2="248.0" stroke="#3b424f" stroke-width="0.8"/>
+<line x1="96" y1="248.0" x2="366" y2="248.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="251.0" font-size="8" fill="#7d8490" text-anchor="end">1464</text>
+<line x1="96" y1="164.0" x2="366" y2="164.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="167.0" font-size="8" fill="#7d8490" text-anchor="end">1516</text>
+<line x1="96" y1="80.0" x2="366" y2="80.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="83.0" font-size="8" fill="#7d8490" text-anchor="end">1569</text>
+<line x1="96.0" y1="80" x2="96.0" y2="248" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="96.0" y="259" font-size="8" fill="#7d8490" text-anchor="middle">$0.5</text>
+<line x1="164.3" y1="80" x2="164.3" y2="248" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="164.3" y="259" font-size="8" fill="#7d8490" text-anchor="middle">$2</text>
+<line x1="243.6" y1="80" x2="243.6" y2="248" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="243.6" y="259" font-size="8" fill="#7d8490" text-anchor="middle">$10</text>
+<line x1="357.0" y1="80" x2="357.0" y2="248" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="357.0" y="259" font-size="8" fill="#7d8490" text-anchor="middle">$100</text>
+<text x="231" y="286" font-size="7.6" fill="#7d8490" text-anchor="middle">cost per million characters, log scale</text>
+<polyline points="108.9,228.8 288.7,208.0 357.0,99.2" fill="none" stroke="#e3c573" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="108.9" cy="228.8" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="288.7" cy="208.0" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="357.0" cy="99.2" r="4.6" fill="none" stroke="#e3c573" stroke-width="1"/>
+<circle cx="357.0" cy="99.2" r="3.6" fill="#7db4ff"/>
+<circle cx="288.7" cy="208.0" r="3.6" fill="#7db4ff"/>
+<circle cx="108.9" cy="228.8" r="3.6" fill="#7db4ff"/>
+<text x="347.0" y="101.4" font-size="9.2" fill="#c6cbd4" text-anchor="end">ElevenLabs</text>
+<text x="298.7" y="210.2" font-size="9.2" fill="#c6cbd4" text-anchor="start">Chatterbox</text>
+<text x="118.9" y="231.0" font-size="9.2" fill="#c6cbd4" text-anchor="start">Kokoro</text>
+</svg>
+<p class="note">On none of these three boards: Piper. It carries no score rather than a rating borrowed from somewhere else, so it sits in every band above with no rating at all, and the panel below measures what it costs to run instead.</p>
+  <!-- voice-chart:end -->
+  <p class="note">Each dashed line is that panel's own Pareto frontier: the engines nothing on that board beats on both axes at once. The three do not agree, which is the point of showing all three.</p>
+  <!-- voice-open:start -->
+<p class="panel-title">FreeLLMArena, open models <span class="meta">(open-weight models only, its own scale, 1000 is the average voice, read 23 December 2026)</span></p>
+<svg class="scatter" viewBox="0 0 380 266" role="img" aria-labelledby="panel-open-title panel-open-desc">
+<title id="panel-open-title">FreeLLMArena, open models: score against rented compute</title>
+<desc id="panel-open-desc">6 open models scored on FreeLLMArena, open models, read 23 December 2026, against what a million characters cost to run on one rented vCPU. 1000 is the average voice on that board. A filled dot was timed here, a hollow one sits at the rate measured for Kokoro. Above the axis break, outside the plotted range, Piper has no score on this board: no rating is not a low score.</desc>
+<circle cx="102.6" cy="12.0" r="2.4" fill="none" stroke="#7d8490" stroke-width="1"/>
+<text x="108.0" y="15.0" font-size="8.2" fill="#7d8490">Piper</text>
+<text x="108.0" y="24.0" font-size="7.6" fill="#7d8490">a small voice model, not an LLM</text>
+<text x="90" y="11.5" font-size="8" fill="#7d8490" text-anchor="end">not rated, not zero</text>
+<line x1="96" y1="32.0" x2="96" y2="39.0" stroke="#2a2e38" stroke-width="0.8"/>
+<line x1="92.5" y1="43.5" x2="99.5" y2="39.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="92.5" y1="48.5" x2="99.5" y2="44.5" stroke="#7d8490" stroke-width="0.9"/>
+<line x1="96" y1="49.0" x2="96" y2="222.0" stroke="#3b424f" stroke-width="0.8"/>
+<line x1="96" y1="222.0" x2="366" y2="222.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="225.0" font-size="8" fill="#7d8490" text-anchor="end">976</text>
+<line x1="96" y1="138.0" x2="366" y2="138.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="141.0" font-size="8" fill="#7d8490" text-anchor="end">1106</text>
+<line x1="96" y1="54.0" x2="366" y2="54.0" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="90" y="57.0" font-size="8" fill="#7d8490" text-anchor="end">1236</text>
+<line x1="112.6" y1="54" x2="112.6" y2="222" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="112.6" y="233" font-size="8" fill="#7d8490" text-anchor="middle">$0.005</text>
+<line x1="215.9" y1="54" x2="215.9" y2="222" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="215.9" y="233" font-size="8" fill="#7d8490" text-anchor="middle">$0.02</text>
+<line x1="319.2" y1="54" x2="319.2" y2="222" stroke="#2a2e38" stroke-width="0.5"/>
+<text x="319.2" y="233" font-size="8" fill="#7d8490" text-anchor="middle">$0.08</text>
+<text x="231" y="260" font-size="7.6" fill="#7d8490" text-anchor="middle">rented compute cost per million characters, log scale</text>
+<line x1="322.6" y1="54" x2="322.6" y2="222" stroke="#e3c573" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="318.6" y="62" font-size="7.2" fill="#e3c573" text-anchor="end">assumed: Kokoro's measured rate</text>
+<rect x="119.3" y="218.5" width="7" height="7" fill="none" stroke="#7db4ff" stroke-width="1.2"/>
+<text x="129.8" y="216.0" font-size="7.4" fill="#c6cbd4">Piper $0.0057, no score</text>
+<circle cx="322.6" cy="70.3" r="3.6" fill="#7db4ff"/>
+<circle cx="322.6" cy="78.6" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
+<circle cx="322.6" cy="132.8" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
+<circle cx="322.6" cy="142.5" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
+<circle cx="322.6" cy="157.4" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
+<circle cx="322.6" cy="205.7" r="3.4" fill="none" stroke="#7db4ff" stroke-width="1.1"/>
+<text x="312.6" y="72.5" font-size="9.2" fill="#c6cbd4" text-anchor="end">Kokoro 1211</text>
+<text x="312.6" y="90.8" font-size="9.2" fill="#c6cbd4" text-anchor="end">Orpheus 1198</text>
+<text x="312.6" y="135.0" font-size="9.2" fill="#c6cbd4" text-anchor="end">XTTS-v2 1114</text>
+<text x="312.6" y="154.7" font-size="9.2" fill="#c6cbd4" text-anchor="end">Chatterbox 1099</text>
+<text x="312.6" y="169.6" font-size="9.2" fill="#c6cbd4" text-anchor="end">IndexTTS 1076</text>
+<text x="312.6" y="207.9" font-size="9.2" fill="#c6cbd4" text-anchor="end">F5-TTS (E2) 1001</text>
+</svg>
+<p class="note">FreeLLMArena scores open-weight models only, from blind votes fitted with Bradley-Terry: 1000 is the average open voice on this board, and 100 points more means it wins about 64% of blind head-to-heads against an average voice. The votes are TTS Spaces Arena (Pendrokar), 95,000 blind votes on open models; a model needs 300 votes to be ranked. Its F5 entry is mrfakename's E2 F5 TTS demo. This is its own scale, so it is its own panel, and nothing here is converted into an Elo from the three above.</p>
+<p class="note">Across is not a published price, because none of these has one: it is what a million characters cost to run on one vCPU rented at $0.00893 an hour, the price of a 1 vCPU, 1 GiB droplet. Piper and Kokoro were timed here, Piper at 433 characters a second ($0.0057 a million) and Kokoro at 29.6 ($0.084 a million). The other five were not timed, so they sit at Kokoro's measured rate and their place across the axis is an assumption, not a measurement, which is why their dots are hollow and the two timed ones are filled. Piper has no score on this board and is given none: it is the cheapest on this page, nobody has scored how it sounds, and it is marked on the axis at what it costs without a rating rather than with an invented one. FreeLLMArena also lists TTS Arena V2's own scores for open models on a different scale, Kokoro v1.0 at 1,473 there against 1,476 in panel three's snapshot, and the two are never converted into each other.</p>
+  <!-- voice-open:end -->
+  <h2 id="boards-agree">Where the boards agree, and where they do not <span class="meta">(same engine, different panels)</span><button class="permalink" type="button" data-section="boards-agree" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Gemini 3.8 Flash TTS is the highest of the twelve on provider voice, 1288, and drops below Eleven v3 on controlled voice, 1054 against 1074, with its own Flash-Lite sibling at 1058. A model that leans on its voices looks like that. Eleven v3 is the only engine rated on all three boards and it leads the other two. Chatterbox and Kokoro sit near the bottom of the provider board and in mid-table in the arena. XTTS v2 is last on both boards that rate it. Azure, OpenAI and Google Cloud have one number each, from provider voice only, so there is no second board to agree or disagree with them.</p>
+  <!-- voice-compare:start -->
 <div class="table-scroll">
-<table class="levers">
-<thead><tr><th>Engine</th><th>Board model</th><th>Elo</th><th>$ per 1M characters</th><th>Votes</th><th>Direction</th><th>Pitch, rate, pause</th><th>Reference clip</th><th>Sampling</th><th>Score</th><th>What it rests on</th></tr></thead>
+<table class="boards">
+<thead><tr><th>Engine</th>
+<th>Artificial Analysis, provider voice</th>
+<th>Artificial Analysis, controlled voice</th>
+<th>TTS Arena V2, TTS-AGI</th>
+<th>Boards</th></tr></thead>
 <tbody>
-<tr><td>Kokoro-82M</td><td>Kokoro 82M v1.0</td><td>1060</td><td>$0.65</td><td>5,800</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td>1 of 4</td><td>StyleTTS 2 architecture; speed only, no pitch or pause control.</td></tr>
-<tr><td>Chatterbox</td><td>Chatterbox</td><td>1021</td><td>$25.00</td><td>4,972</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>3 of 4</td><td>Exaggeration dial and paralinguistic tags; 0.5B Llama backbone; audio prompt for the voice.</td></tr>
-<tr><td>XTTS-v2</td><td>XTTS v2</td><td>915</td><td>$40.44</td><td>2,877</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>2 of 4</td><td>Autoregressive GPT decoder; clones from a 6-second clip.</td></tr>
-<tr><td>Gemini TTS</td><td>Gemini 3.8 Flash TTS</td><td>1288</td><td>$16.49</td><td>4,859</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>Style instructions per line of text; voice replication IDs. Prosody generation not published.</td></tr>
-<tr><td>Azure Speech</td><td>Azure HD 2.5</td><td>1158</td><td>$22.00</td><td>3,909</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>3 of 4</td><td>SSML styles, SSML prosody and breaks, custom neural voice. Prosody generation not published.</td></tr>
-<tr><td>Google Cloud Text-to-Speech</td><td>Chirp 3: HD</td><td>1062</td><td>$30.00</td><td>3,788</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>SSML prosody and breaks; instant custom voice. No style tags. Prosody generation not published.</td></tr>
-<tr><td>OpenAI TTS</td><td>TTS-1 HD</td><td>1109</td><td>$30.00</td><td>4,301</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>Plain-language instructions for tone; custom voices. Prosody generation not published.</td></tr>
-<tr><td>ElevenLabs</td><td>Eleven v4 Turbo</td><td>1344</td><td>$40.00</td><td>3,593</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>v3 and v4 audio tags; instant and professional cloning. No pitch control; prosody generation not published.</td></tr>
+<tr><td>Kokoro-82M</td><td>Kokoro 82M v1.0: 1060</td><td class="no">not rated</td><td>Kokoro v1.0: 1476</td><td>2 of 3</td></tr>
+<tr><td>Chatterbox</td><td>Chatterbox: 1021</td><td>Chatterbox: 934</td><td>Chatterbox: 1489</td><td>3 of 3</td></tr>
+<tr><td>XTTS-v2</td><td>XTTS v2: 915</td><td>XTTS v2: 834</td><td class="no">not rated</td><td>2 of 3</td></tr>
+<tr><td>Gemini TTS</td><td>Gemini 3.8 Flash TTS: 1288</td><td>Gemini 3.8 Flash TTS: 1054</td><td class="no">not rated</td><td>2 of 3</td></tr>
+<tr><td>Azure Speech</td><td>Azure HD 2.5: 1158</td><td class="no">not rated</td><td class="no">not rated</td><td>1 of 3</td></tr>
+<tr><td>Google Cloud Text-to-Speech</td><td>Chirp 3: HD: 1062</td><td class="no">not rated</td><td class="no">not rated</td><td>1 of 3</td></tr>
+<tr><td>OpenAI TTS</td><td>TTS-1 HD: 1109</td><td class="no">not rated</td><td class="no">not rated</td><td>1 of 3</td></tr>
+<tr><td>ElevenLabs</td><td>Eleven v3: 1199</td><td>Eleven v3: 1074</td><td>Eleven v3: 1557</td><td>3 of 3</td></tr>
 </tbody>
 </table>
 </div>
-<!-- voice-levers:end -->
+  <!-- voice-compare:end -->
+  <p class="note">The table below is the second fact, not an axis: how many of four intonation controls each engine exposes, counted from its own documentation. Controls offered are not a listening verdict, and the Elo panels are the closest thing on this page to one.</p>
+  <!-- voice-levers:start -->
+<div class="table-scroll">
+<table class="levers">
+<thead><tr><th>Engine</th><th>Direction</th><th>Pitch, rate, pause</th><th>Reference clip</th><th>Sampling</th><th>Score</th><th>What it rests on</th></tr></thead>
+<tbody>
+<tr><td>Kokoro-82M</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td>1 of 4</td><td>StyleTTS 2 architecture; speed only, no pitch or pause control.</td></tr>
+<tr><td>Chatterbox</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>3 of 4</td><td>Exaggeration dial and paralinguistic tags; 0.5B Llama backbone; audio prompt for the voice.</td></tr>
+<tr><td>XTTS-v2</td><td class="no">&middot;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>2 of 4</td><td>Autoregressive GPT decoder; clones from a 6-second clip.</td></tr>
+<tr><td>Gemini TTS</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>Style instructions per line of text; voice replication IDs. Prosody generation not published.</td></tr>
+<tr><td>Azure Speech</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>3 of 4</td><td>SSML styles, SSML prosody and breaks, custom neural voice. Prosody generation not published.</td></tr>
+<tr><td>Google Cloud Text-to-Speech</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>SSML prosody and breaks; instant custom voice. No style tags. Prosody generation not published.</td></tr>
+<tr><td>OpenAI TTS</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>Plain-language instructions for tone; custom voices. Prosody generation not published.</td></tr>
+<tr><td>ElevenLabs</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td class="yes">&#10003;</td><td class="no">&middot;</td><td>2 of 4</td><td>v3 and v4 audio tags; instant and professional cloning. No pitch control; prosody generation not published.</td></tr>
+</tbody>
+</table>
+</div>
+  <!-- voice-levers:end -->
 
   <h2 id="piper">Piper <span class="meta">(the pick for offline)</span><button class="permalink" type="button" data-section="piper" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p class="note">Small VITS voices exported to ONNX, phonemized with <a href="https://github.com/espeak-ng/espeak-ng">espeak-ng</a>, run on the CPU. The engine is a Python package plus a voice file, and nothing leaves the machine.</p>

@@ -1,130 +1,296 @@
 {
- "note": "Price and Elo for the chart at the top of voice/index.html, read from one board on one date so the two axes cannot drift apart. Every number here is Artificial Analysis's: its Elo from blind listening votes, and the price per million characters it publishes beside each model. The four levers are kept as a secondary fact in the table, not as an axis.",
- "board": {
-  "name": "Artificial Analysis text to speech leaderboard",
-  "url": "https://artificialanalysis.ai/text-to-speech/leaderboard",
-  "read": "25 December 2026"
- },
- "other_board": {
-  "name": "TTS Arena V2 by TTS-AGI",
-  "url": "https://tts-agi-tts-arena-v2.hf.space/",
-  "note": "A second board with its own Elo scale. The two are not comparable, so this chart uses Artificial Analysis alone."
- },
+ "note": "The numbers behind the four panels and the offline strip at the top of voice/index.html. Each board keeps its own scale and its own read date, and no score is ever compared across boards. price is the per-million-character price Artificial Analysis publishes for that model, and it is the same number on the three Elo panels because the arena does not publish prices. The open models have no published price, so the fourth panel plots what a million characters cost to run instead, computed here from the measured throughput in compute.",
+ "boards": [
+  {
+   "id": "provider",
+   "name": "Artificial Analysis, provider voice",
+   "url": "https://artificialanalysis.ai/text-to-speech/leaderboard",
+   "read": "25 December 2026",
+   "note": "each provider's own voices, 8 sampled per model"
+  },
+  {
+   "id": "controlled",
+   "name": "Artificial Analysis, controlled voice",
+   "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+   "methodology": "https://artificialanalysis.ai/text-to-speech/methodology",
+   "read": "25 December 2026",
+   "note": "every model on the same 8 cloned voices, so the voice does not decide the result"
+  },
+  {
+   "id": "arena",
+   "name": "TTS Arena V2, TTS-AGI",
+   "url": "https://tts-agi-tts-arena-v2.hf.space/",
+   "read": "23 December 2026, through Benchmark Almanac's snapshot of the arena",
+   "note": "an independent open arena: blind votes, its own Elo, no prices"
+  }
+ ],
  "engines": [
   {
    "name": "Kokoro-82M",
-   "model": "Kokoro 82M v1.0",
-   "elo": 1060,
+   "label": "Kokoro",
    "price": 0.65,
-   "votes": 5800,
    "direction": false,
    "prosody": false,
    "reference": false,
    "sampling": true,
-   "evidence": "StyleTTS 2 architecture; speed only, no pitch or pause control."
+   "evidence": "StyleTTS 2 architecture; speed only, no pitch or pause control.",
+   "ratings": {
+    "provider": {
+     "model": "Kokoro 82M v1.0",
+     "elo": 1060,
+     "votes": 5800
+    },
+    "arena": {
+     "model": "Kokoro v1.0",
+     "elo": 1476
+    }
+   }
   },
   {
    "name": "Chatterbox",
-   "model": "Chatterbox",
-   "elo": 1021,
+   "label": "Chatterbox",
    "price": 25.0,
-   "votes": 4972,
    "direction": true,
    "prosody": false,
    "reference": true,
    "sampling": true,
-   "evidence": "Exaggeration dial and paralinguistic tags; 0.5B Llama backbone; audio prompt for the voice."
+   "evidence": "Exaggeration dial and paralinguistic tags; 0.5B Llama backbone; audio prompt for the voice.",
+   "ratings": {
+    "provider": {
+     "model": "Chatterbox",
+     "elo": 1021,
+     "votes": 4972
+    },
+    "controlled": {
+     "model": "Chatterbox",
+     "elo": 934,
+     "votes": 3117
+    },
+    "arena": {
+     "model": "Chatterbox",
+     "elo": 1489
+    }
+   }
   },
   {
    "name": "XTTS-v2",
-   "model": "XTTS v2",
-   "elo": 915,
+   "label": "XTTS-v2",
    "price": 40.44,
-   "votes": 2877,
    "direction": false,
    "prosody": false,
    "reference": true,
    "sampling": true,
-   "evidence": "Autoregressive GPT decoder; clones from a 6-second clip."
+   "evidence": "Autoregressive GPT decoder; clones from a 6-second clip.",
+   "ratings": {
+    "provider": {
+     "model": "XTTS v2",
+     "elo": 915,
+     "votes": 2877
+    },
+    "controlled": {
+     "model": "XTTS v2",
+     "elo": 834,
+     "votes": 2936
+    }
+   }
   },
   {
    "name": "Gemini TTS",
-   "model": "Gemini 3.8 Flash TTS",
-   "elo": 1288,
+   "label": "Gemini TTS",
    "price": 16.49,
-   "votes": 4859,
    "direction": true,
    "prosody": false,
    "reference": true,
    "sampling": false,
-   "evidence": "Style instructions per line of text; voice replication IDs. Prosody generation not published."
+   "evidence": "Style instructions per line of text; voice replication IDs. Prosody generation not published.",
+   "ratings": {
+    "provider": {
+     "model": "Gemini 3.8 Flash TTS",
+     "elo": 1288,
+     "votes": 4859
+    },
+    "controlled": {
+     "model": "Gemini 3.8 Flash TTS",
+     "elo": 1054,
+     "votes": 4238
+    }
+   }
   },
   {
    "name": "Azure Speech",
-   "model": "Azure HD 2.5",
-   "elo": 1158,
+   "label": "Azure",
    "price": 22.0,
-   "votes": 3909,
    "direction": true,
    "prosody": true,
    "reference": true,
    "sampling": false,
-   "evidence": "SSML styles, SSML prosody and breaks, custom neural voice. Prosody generation not published."
+   "evidence": "SSML styles, SSML prosody and breaks, custom neural voice. Prosody generation not published.",
+   "ratings": {
+    "provider": {
+     "model": "Azure HD 2.5",
+     "elo": 1158,
+     "votes": 3909
+    }
+   }
   },
   {
    "name": "Google Cloud Text-to-Speech",
-   "model": "Chirp 3: HD",
-   "elo": 1062,
+   "label": "Google Cloud",
    "price": 30.0,
-   "votes": 3788,
    "direction": false,
    "prosody": true,
    "reference": true,
    "sampling": false,
    "evidence": "SSML prosody and breaks; instant custom voice. No style tags. Prosody generation not published.",
-   "label": "Google Cloud"
+   "ratings": {
+    "provider": {
+     "model": "Chirp 3: HD",
+     "elo": 1062,
+     "votes": 3788
+    }
+   }
   },
   {
    "name": "OpenAI TTS",
-   "model": "TTS-1 HD",
-   "elo": 1109,
+   "label": "OpenAI",
    "price": 30.0,
-   "votes": 4301,
    "direction": true,
    "prosody": false,
    "reference": true,
    "sampling": false,
-   "evidence": "Plain-language instructions for tone; custom voices. Prosody generation not published."
+   "evidence": "Plain-language instructions for tone; custom voices. Prosody generation not published.",
+   "ratings": {
+    "provider": {
+     "model": "TTS-1 HD",
+     "elo": 1109,
+     "votes": 4301
+    }
+   }
   },
   {
    "name": "ElevenLabs",
-   "model": "Eleven v4 Turbo",
-   "elo": 1344,
-   "price": 40.0,
-   "votes": 3593,
+   "label": "ElevenLabs",
+   "price": 100.0,
    "direction": true,
    "prosody": false,
    "reference": true,
    "sampling": false,
-   "evidence": "v3 and v4 audio tags; instant and professional cloning. No pitch control; prosody generation not published."
+   "evidence": "v3 and v4 audio tags; instant and professional cloning. No pitch control; prosody generation not published.",
+   "ratings": {
+    "provider": {
+     "model": "Eleven v3",
+     "elo": 1199,
+     "votes": 6155
+    },
+    "controlled": {
+     "model": "Eleven v3",
+     "elo": 1074,
+     "votes": 5792
+    },
+    "arena": {
+     "model": "Eleven v3",
+     "elo": 1557
+    }
+   }
   }
  ],
  "missing": [
   {
    "name": "Piper",
-   "why": "not on the board"
-  },
+   "why": "on none of the three Elo boards; only its cost was measured here"
+  }
+ ],
+ "open_board": {
+  "id": "open",
+  "name": "FreeLLMArena, open models",
+  "url": "https://freellmarena.com/audio",
+  "read": "23 December 2026",
+  "note": "open-weight models only, its own scale, 1000 is the average voice",
+  "average": "1000 is the average open voice on this board",
+  "gap": "100 points more means it wins about 64% of blind head-to-heads against an average voice",
+  "source": "TTS Spaces Arena (Pendrokar), 95,000 blind votes on open models; a model needs 300 votes to be ranked"
+ },
+ "compute": {
+  "rate_per_hour": 0.00893,
+  "rate_note": "one vCPU rented at $0.00893 an hour, the price of a 1 vCPU, 1 GiB droplet",
+  "assumed_from": "Kokoro-82M",
+  "assumed_note": "not timed here, so drawn at the rate measured for Kokoro; their place across the axis is an assumption, not a measurement",
+  "measured": [
+   {
+    "model": "Piper",
+    "voice": "en_US-lessac-medium, 63 MB",
+    "chars": 5000,
+    "seconds": 11.54,
+    "throughput": 433,
+    "cpu": "1 vCPU, AMD EPYC 9655"
+   },
+   {
+    "model": "Kokoro-82M",
+    "voice": "af_heart",
+    "chars": 1000,
+    "seconds": 33.77,
+    "throughput": 29.6,
+    "cpu": "1 vCPU, AMD EPYC 9655"
+   }
+  ]
+ },
+ "open_models": [
   {
-   "name": "F5-TTS",
-   "why": "not on the board"
+   "name": "Kokoro-82M",
+   "label": "Kokoro",
+   "score": 1211,
+   "pm": 4,
+   "votes": "34K",
+   "throughput": 29.6
   },
   {
    "name": "Orpheus TTS",
-   "why": "not on the board"
+   "label": "Orpheus",
+   "score": 1198,
+   "pm": 5,
+   "votes": "19K",
+   "throughput": null
+  },
+  {
+   "name": "XTTS-v2",
+   "label": "XTTS-v2",
+   "score": 1114,
+   "pm": 7,
+   "votes": "11K",
+   "throughput": null
+  },
+  {
+   "name": "Chatterbox",
+   "label": "Chatterbox",
+   "score": 1099,
+   "pm": 10,
+   "votes": "6K",
+   "throughput": null
   },
   {
    "name": "IndexTTS-2.5",
-   "why": "not on the board"
+   "label": "IndexTTS",
+   "score": 1076,
+   "pm": 16,
+   "votes": "2K",
+   "throughput": null
+  },
+  {
+   "name": "F5-TTS",
+   "label": "F5-TTS (E2)",
+   "score": 1001,
+   "pm": 5,
+   "votes": "20K",
+   "throughput": null
+  },
+  {
+   "name": "Piper",
+   "label": "Piper",
+   "score": null,
+   "pm": null,
+   "votes": null,
+   "throughput": 433,
+   "size_mb": 63
   }
  ]
 }
