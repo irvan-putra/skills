@@ -28,3 +28,11 @@ jobs:
       - uses: actions/checkout@v6
       - name: Check the pages use the shared sheet
         run: python3 tools/check_css_sheet.py
+
+  identity:
+    # Every commit a push carries is authored and committed by somebody this
+    # repository records, and the guard files it carries are patuh's copies.
+    # The check itself lives in cetakan so it can be fixed in one place.
+    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@8fe55c9688972d191284bbfa159928b725fd6a47
+    with:
+      before: ${{ github.event.before }}
