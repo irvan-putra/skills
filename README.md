@@ -16,4 +16,10 @@ Each entry links to its official source; entries are re-checked by Instinct (an 
 
 ---
 
+## Roadmap
+
+One line per open item, and the line points at the issue that carries it.
+
+- [#5 One stylesheet for the four collection pages](https://github.com/irvan-putra/skills/issues/5)
+
 Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
