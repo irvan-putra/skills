@@ -12,6 +12,7 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 28 December 2026: <https://github.com/anomalyco/bloodshot> - Anomaly's code-first film studio written in Blood: the repository, its release manifest and its own agent skill. Used in `motion/index.html`.
 - 10 December 2026: <https://hft.md/warren-buffett> - Warren Buffett: everything he left us, 127 free letters, prompts, skills and agents · hft.md. Not used in this repo.
 - 10 December 2026: <https://github.com/naddrzz/blender-strata> - Naddrzz/blender-strata on GitHub. Not used in this repo.
 - 1 December 2026: <https://github.com/ghost233lism/StateWeaver> - Ghost233lism/StateWeaver on GitHub. Not used in this repo.
