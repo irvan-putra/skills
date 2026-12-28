@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long-form Movie Generation with AI | vanipy</title>
-<meta name="description" content="Open-source agent skills and multi-agent studios for turning a story into a multi-scene film with AI: StateWeaver and the alternatives to compare it with.">
+<meta name="description" content="Open-source agent skills and multi-agent studios for turning a story into a multi-scene film with AI: StateWeaver and the alternatives to compare it with, plus the code-first route where the film is written rather than generated.">
 <link rel="stylesheet" href="../site.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.55; background: #0f1115; color: #e8e9ec; }
@@ -17,7 +17,7 @@
 <main>
   <nav class="skills-nav" aria-label="Skills"><a href="/skills/">&larr; All skills</a></nav>
   <h1>Long-form Movie Generation with AI</h1>
-  <p class="sub">Tools that turn a story into a multi-scene film, where the hard part is keeping characters, props and scenes consistent from clip to clip. Starts with StateWeaver, then the alternatives to compare it with.</p>
+  <p class="sub">Tools that turn a story into a multi-scene film, where the hard part is keeping characters, props and scenes consistent from clip to clip. Starts with StateWeaver, then the alternatives to compare it with, and one route that removes the problem by writing the film as code.</p>
 
   <h2 id="stateweaver">StateWeaver <span class="meta">(the pick)</span><button class="permalink" type="button" data-section="stateweaver" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p class="note">Linked, not copied: the code stays in the author's repository, so you get their updates and their license terms stay attached. It is a full studio (Python API plus a web UI), not a single skill file. It also ships its own role instructions under <code>skills/studio</code>.</p>
@@ -80,6 +80,11 @@
     </div>
   </div>
 
+  <h2 id="code-first">Consistency by writing code <span class="meta">(the other route: no clips to keep consistent)</span><button class="permalink" type="button" data-section="code-first" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Everything above keeps characters, props and scenes consistent by carrying state from one generated clip to the next. This route removes the problem instead: if the film is a program, the same scene, the same numbers and the same clock produce every frame, so nothing can drift between shots. It trades generation for authoring, which suits a film whose look can be specified exactly and not footage you could only describe.</p>
+  <p><b><a href="/skills/motion/#bloodshot">Bloodshot</a></b> is the one to start with: a film studio written in the Blood language, with 3D modelling and path tracing, simulation, 2D motion, editing and sound in one repository, each film compiling to a single native binary, and the skill for writing one shipped inside the repository itself. MIT, v0.1.1, created 2026-12-25, and early: it renders on a Mac with Metal, its Linux build is headless, and the shipped Linux binary links the system FFmpeg 9 and needs glibc 2.38, so it would not start on an Ubuntu box with FFmpeg 8.1. Its full entry, with the install line and the platform limits, is on <a href="/skills/motion/#bloodshot">the motion page</a>: one entry, two doors.</p>
+  <p>Two more are the same idea at a smaller scale, both already on the motion page: <a href="https://github.com/remotion-dev/remotion">Remotion</a> writes video as React components, and <a href="https://github.com/ManimCommunity/manim">Manim</a> writes animated diagrams and formulas in Python. Neither carries a 3D scene, a mix and a timeline in one program the way Bloodshot does. This is one route to a film rather than the only one.</p>
+
   <h2 id="editing">Editing and finishing <span class="meta">(after the clips exist)</span><button class="permalink" type="button" data-section="editing" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
   <p class="note">Not a story generator: this is the edit-and-finish step on footage you already have, generated or shot.</p>
   <div class="grid">
@@ -112,7 +117,7 @@
   </div>
 
   <footer>
-    Facts on this page (licenses, install lines, scope) were read from each project's own README and the GitHub API on 2026-12-01 (both ffmpeg-skill entries on 2026-12-09) by Instinct (an AI assistant). Nothing here has been run or tested. Licenses and star counts change; confirm on each repository before relying on them. Entries link to the originals and no code is copied into this repository.
+    Facts on this page (licenses, install lines, scope) were read from each project's own README and the GitHub API on 2026-12-01 (both ffmpeg-skill entries on 2026-12-09) by Instinct (an AI assistant); the code-first section was added and checked on 2026-12-28 the same way. Nothing here has been run or tested. Licenses and star counts change; confirm on each repository before relying on them. Entries link to the originals and no code is copied into this repository.
   </footer>
 </main>
 <script>
