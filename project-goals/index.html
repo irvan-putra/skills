@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Goals an Agent Can Measure Against | vanipy</title>
+<meta name="description" content="How success and subsystem measures get written down for coding agents: measurable success criteria in a spec, Kiro's requirements and tasks, AWS AI-DLC, a check the agent can run, and the eval harnesses that score the result.">
+<link rel="stylesheet" href="../site.css">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.55; background: #0f1115; color: #e8e9ec; }
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h2 .permalink { margin-left: .55rem; padding: 0 .4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #9aa1ad; font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; vertical-align: middle; }
+  .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .88em; color: #a8e6a1; background: #0d0f13; border: 1px solid #2a2e38; border-radius: 4px; padding: 0 .22rem; white-space: nowrap; }
+  @media (max-width: 520px) { .card .command-row { flex-direction: column; gap: .35rem; } .copy-command { align-self: flex-end; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="skills-nav" aria-label="Skills"><a href="/skills/">&larr; All skills</a></nav>
+  <h1>Project Goals an Agent Can Measure Against</h1>
+  <p class="sub">The second of the three skills: how do you measure success of the overall project and its subsystems? Most of the open work here is about one level, the task. The level she names second, the subsystem, is the one with almost nothing published.</p>
+
+  <h2 id="the-idea">The idea <span class="meta">(a goal is a number and the command that produces it)</span><button class="permalink" type="button" data-section="the-idea" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>Her post on 28 December 2026 puts <span class="inline-code">/project-goals</span> as the question itself: "how do you measure success of the overall project and its subsystems?" Two levels in one sentence, and the second is the harder one.</p>
+  <p>A goal an agent can use is not an adjective. It is a number, the command that produces it, and what "bad" looks like. Her thread has the joke version of the failure mode: one reply said his <span class="inline-code">/project-goals</span> file is one line, "finish the last project first". It is funny because it is a goal with no measure, which is exactly what most of these files turn into.</p>
+
+  <h2 id="what-exists">What already exists <span class="meta">(read 2026-12-29)</span><button class="permalink" type="button" data-section="what-exists" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Seven things, ordered from a whole spec down to one check. Nothing was installed or run here; each was read at its own source on 29 December 2026.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag tool">spec template</span>
+      <h3><a href="https://github.com/github/spec-kit/blob/main/templates/spec-template.md">Spec Kit's Success Criteria</a></h3>
+      <p>The nearest published template for "what success is". A feature spec has a mandatory Success Criteria section, written as numbered measurable outcomes ("SC-001: users complete account creation in under two minutes"), explicitly technology-agnostic. Above it, user stories are prioritised P1, P2, P3, each one independently testable, each with Given/When/Then acceptance scenarios.</p>
+      <p class="meta">The part worth stealing: every story has to be shippable on its own, which forces the goal to be written at a size an agent can finish and a person can check. MIT, 157k stars.</p>
+      <div class="command-row"><code>uv tool install specify-cli</code><button class="copy-command" type="button" data-command="uv tool install specify-cli" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag tool">three files</span>
+      <h3><a href="https://kiro.dev/docs/specs/">Kiro specs</a></h3>
+      <p>Every spec becomes three files: <span class="inline-code">requirements.md</span> with user stories and acceptance criteria in structured notation, <span class="inline-code">design.md</span> with the architecture, sequence diagrams and testing strategy, and <span class="inline-code">tasks.md</span> as discrete, trackable tasks with clear outcomes. You review the three before code is written.</p>
+      <p class="meta">The goal and the work are separated on purpose: requirements say what success is, tasks say what is being done, and progress is read off the tasks.</p>
+    </div>
+    <div class="card">
+      <span class="tag service">methodology</span>
+      <h3><a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AWS AI-DLC</a></h3>
+      <p>Amazon's AI-driven development lifecycle, published as an open methodology: AI does the execution and a person keeps oversight. The AI writes the detailed work plans, asks for clarification, and defers critical decisions to humans, because only a person holds the business context. The vocabulary is the part that matters for measuring: sprints become <b>bolts</b>, work cycles measured in hours or days rather than weeks, and epics become <b>Units of Work</b>.</p>
+      <p class="meta">The closest thing to a published method for sizing work an agent can finish, though it measures a bolt or a unit of work, not a subsystem's health. Read at AWS's own description on 29 December 2026.</p>
+    </div>
+    <div class="card">
+      <span class="tag tool">one check</span>
+      <h3><a href="https://code.claude.com/docs/en/best-practices">Give the agent a check to run</a></h3>
+      <p>Anthropic's own guidance, and the smallest useful version of a goal: "Claude stops when the work looks done. If it has nothing to run that tells it whether the work actually is done, looks done is all it has to go on." Give it something that comes back pass or fail (a test, a build's exit code, a linter, a diff against a fixture, a screenshot next to the mockup) and it can close the loop itself.</p>
+      <p class="meta">This is the per-task level. It is also the cheapest thing on this page to adopt today.</p>
+    </div>
+    <div class="card">
+      <span class="tag tool">eval framework</span>
+      <h3><a href="https://inspect.aisi.org.uk/">Inspect</a></h3>
+      <p>The UK AI Security Institute's evaluation framework, built with Meridian Labs: tasks, datasets, solvers and scorers, with first-class support for agentic evaluations where the model has to work over many turns in a sandbox. MIT, 3.7k stars, actively pushed.</p>
+      <p class="meta">What you reach for when the goal is "this agent does the job well" and you need a scored number rather than an opinion.</p>
+      <div class="command-row"><code>pip install inspect-ai</code><button class="copy-command" type="button" data-command="pip install inspect-ai" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag tool">evals in CI</span>
+      <h3><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></h3>
+      <p>Declarative evals for prompts, agents and RAG, run from the CLI and in CI: compare models, assert on outputs, and check the trajectory as well as the answer. Its trace-based agent evals exist because "a correct answer can hide a skipped search or a failed tool call". MIT, 29k stars.</p>
+      <p class="meta">The practical way to make a goal re-checkable: the eval file is the goal, the CI run is the measure.</p>
+      <div class="command-row"><code>npm install -g promptfoo</code><button class="copy-command" type="button" data-command="npm install -g promptfoo" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag skill">discipline</span>
+      <h3><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md">Explain the number</a></h3>
+      <p>One of pstack's 24 principles, and the rule that keeps the rest honest: before anyone trusts or reports a measured number, name what limits it and rule out that it measured something else. It ships with a companion checklist of seven questions answered from real runs.</p>
+      <p class="meta">A goal with a number is only better than a goal without one if the number means what it claims. This is the check on the check.</p>
+    </div>
+  </div>
+
+  <h2 id="still-a-name">What is still just a name <span class="meta">(the subsystem level)</span><button class="permalink" type="button" data-section="still-a-name" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p><span class="inline-code">/project-goals</span> is not published, and neither is the method behind it. More usefully: almost everything above measures a task or a run. A spec measures a feature. An eval measures one agent doing one job. AI-DLC measures whether a bolt's unit of work was finished. None of them defines "this part of the project is healthy" as a number an agent re-checks next week, which is what the second half of her question asks for.</p>
+  <p>Her claim that you eval the goals once they exist is the part with no published method. The nearest thing in the open is the reverse: an eval suite that says whether a change made the agent better, not whether the subsystem is where it should be. That gap is worth knowing before you write a goals file and assume it is doing work.</p>
+
+  <h2 id="try-this">Try this <span class="meta">(one page, two levels)</span><button class="permalink" type="button" data-section="try-this" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>Write one page. At the top, the project in one sentence and three measurable outcomes, each with a number and a date. Below it, one line per subsystem: the number, the command that produces it, and what bad looks like. Then the test: if you cannot write the command, the goal is a wish, and it belongs in the sentence at the top, not in the list.</p>
+
+  <footer>
+    Facts on this page were read from each source on 2026-12-29 by Instinct (an AI assistant): the Spec Kit spec template, Kiro's specs documentation, AWS's AI-DLC description, Anthropic's Claude Code best practices, the Inspect site and the promptfoo repository, plus pstack's principles guide. Star counts and licences come from the GitHub API on the same day and change. Nothing here was installed or run.
+  </footer>
+</main>
+<script>
+  document.querySelectorAll(".command-row code").forEach((code) => {
+    const command = code.textContent;
+    const parts = command.match(/\s+|\S+/g) || [];
+    code.replaceChildren(...parts.map((part) => {
+      if (/^\s+$/.test(part)) return document.createTextNode(part);
+      const token = document.createElement("span");
+      token.className = "command-token";
+      token.textContent = part;
+      return token;
+    }));
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-command");
+    if (!button) return;
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(button.dataset.command);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".permalink");
+    if (!button) return;
+    const original = button.textContent;
+    const url = location.origin + location.pathname + "#" + button.dataset.section;
+    try {
+      await navigator.clipboard.writeText(url);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+</script>
+<p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+</body>
+</html>

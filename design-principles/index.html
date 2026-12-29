@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Principles an Agent Can Read | vanipy</title>
+<meta name="description" content="Durable decision documents coding agents actually read: Lauren Tan's principle skills, architecture decision records, a spec-kit constitution, Kiro steering and AGENTS.md, with what is published and what is still only a name.">
+<link rel="stylesheet" href="../site.css">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.55; background: #0f1115; color: #e8e9ec; }
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h2 .permalink { margin-left: .55rem; padding: 0 .4rem; border: 1px solid transparent; border-radius: 5px; background: none; color: #9aa1ad; font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; vertical-align: middle; }
+  .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .88em; color: #a8e6a1; background: #0d0f13; border: 1px solid #2a2e38; border-radius: 4px; padding: 0 .22rem; white-space: nowrap; }
+  @media (max-width: 520px) { .card .command-row { flex-direction: column; gap: .35rem; } .copy-command { align-self: flex-end; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="skills-nav" aria-label="Skills"><a href="/skills/">&larr; All skills</a></nav>
+  <h1>Design Principles an Agent Can Read</h1>
+  <p class="sub">The first of the three skills Lauren Tan says are enough: durable principles you use to make decisions. This page is what that document already looks like in the open, where an agent actually reads it from, and the one part nobody has published.</p>
+
+  <h2 id="the-idea">The idea <span class="meta">(a rule the agent reads before it chooses)</span><button class="permalink" type="button" data-section="the-idea" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>She named the skill in a post on 28 December 2026: <a href="https://x.com/poteto/status/2137630422595231887">three skills</a>, of which <span class="inline-code">/design-principles</span> carries "durable principles that you use to make decisions". The point is not documentation for people. It is a rule the agent reads before it chooses, so the same judgement lands twice, and one word can steer the next attempt.</p>
+  <p>Her own published version of the idea is inside <b>pstack</b>, where the principles are the part that survives a change of model or harness. A principle there is a short, named rule about one kind of decision, and the agent has to say which decision the rule changed. A name with no decision behind it counts as a rule that was not applied.</p>
+
+  <h2 id="what-exists">What already exists <span class="meta">(read 2026-12-29)</span><button class="permalink" type="button" data-section="what-exists" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p class="note">Seven things, from a named rule inside a skill tree to the plainest file in the repo. None of them was installed or run here; each was read at its own source on 29 December 2026.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag skill">principle skills</span>
+      <h3><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md">pstack's 24 principles</a></h3>
+      <p>The closest published thing to <span class="inline-code">/design-principles</span>. Twenty-four named rules, one skill file each (<span class="inline-code">skills/principle-&lt;name&gt;/SKILL.md</span>), in five groups: how much to build, where state and validation live, what counts as proof, how to run parallel work, and one meta rule. <span class="inline-code">/poteto-mode</span> reads the index at the start of every multi-step task, applies the rules the task triggers, and names each applied principle with the decision it changed.</p>
+      <p class="meta">The names are the interface: "subtract before you add", "prove it works", "explain the number". The repository (<span class="inline-code">cursor/plugins</span>, 28k stars) has no licence file, so read it as reference and do not copy the text. Not tested here.</p>
+      <div class="command-row"><code>/add-plugin pstack</code><button class="copy-command" type="button" data-command="/add-plugin pstack" aria-label="Copy command">Copy</button></div>
+      <div class="command-row"><code>/plugin marketplace add cursor/plugins</code><button class="copy-command" type="button" data-command="/plugin marketplace add cursor/plugins" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag tool">decision record</span>
+      <h3><a href="https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Architecture Decision Records</a></h3>
+      <p>The durable decision document that predates agents by fifteen years. Michael Nygard's 2011 note: one short file per decision, holding the context, the decision and its consequences, small enough that someone keeps it current. Martin Fowler's restatement (24 March 2026) adds the rule that matters for an agent: a record is not edited when the decision changes, it is linked to the one that supersedes it, so the chain of reasons survives.</p>
+      <p class="meta">Why an agent needs it: the rejected alternatives are written down, so it stops helpfully proposing the road the project already closed.</p>
+    </div>
+    <div class="card">
+      <span class="tag tool">constitution</span>
+      <h3><a href="https://github.com/github/spec-kit">Spec Kit constitution</a></h3>
+      <p>GitHub's spec-driven toolkit (MIT, 157k stars) opens with a command that writes the project's principles before any feature work: <span class="inline-code">/speckit.constitution</span> produces <span class="inline-code">memory/constitution.md</span>, which the toolkit describes as "a set of immutable principles" acting as "the architectural DNA", with every later step evaluated against it. The principles stay fixed while their application can change.</p>
+      <p class="meta">Read at the spec-driven.md and the constitution command on 29 December 2026. Not run here.</p>
+      <div class="command-row"><code>uv tool install specify-cli</code><button class="copy-command" type="button" data-command="uv tool install specify-cli" aria-label="Copy command">Copy</button></div>
+    </div>
+    <div class="card">
+      <span class="tag tool">steering files</span>
+      <h3><a href="https://kiro.dev/docs/steering/">Kiro steering</a></h3>
+      <p>Persistent markdown that the agent loads instead of being told again each session: <span class="inline-code">.kiro/steering/</span> for a workspace, <span class="inline-code">~/.kiro/steering/</span> for everything, with the workspace file winning on a conflict. Inclusion modes decide whether a file always loads or only when the task matches. It also reads AGENTS.md.</p>
+      <p class="meta">The most developed product version of "principles the agent reads every time". Vendor documentation, read 29 December 2026.</p>
+    </div>
+    <div class="card">
+      <span class="tag tool">open format</span>
+      <h3><a href="https://agents.md/">AGENTS.md</a></h3>
+      <p>One markdown file at the repo root, described as a README for agents, with setup, test and convention instructions. Used by over 60k open-source projects and read by Codex, Jules, Cursor, Aider, Zed, VS Code, Devin and others. OpenAI donated it to the Agentic AI Foundation under the Linux Foundation on 9 December 2025.</p>
+      <p class="meta">The plainest carrier: principles in the file the agent already opens, no plugin needed. It has no required fields and no schema, which is both why it spread and why nothing enforces it.</p>
+    </div>
+    <div class="card">
+      <span class="tag skill">skill format</span>
+      <h3><a href="https://agentskills.io/">Agent Skills (SKILL.md)</a></h3>
+      <p>The folder format all three of her skills presumably take: a <span class="inline-code">SKILL.md</span> with a name and a description, plus optional scripts and references, loaded when a task matches. Anthropic's <a href="https://github.com/anthropics/skills">anthropics/skills</a> (213k stars) is the reference set.</p>
+      <p class="meta">This is the container, not the content: a principle in a skill file is still just a paragraph until the agent is told to name it when it applies.</p>
+    </div>
+    <div class="card">
+      <span class="tag skill">small example</span>
+      <h3><a href="https://github.com/jonocbell/agent-decision-log">agent-decision-log</a></h3>
+      <p>A small skill with the loop spelled out: read the existing decisions before starting, do the work, then record the significant decisions and why. Apache-2.0, created February 2026, no stars at reading time.</p>
+      <p class="meta">Included because it is short enough to read in one sitting and shows the shape: read, work, write. Not a tool to adopt.</p>
+    </div>
+  </div>
+
+  <h2 id="still-a-name">What is still just a name <span class="meta">(checked 2026-12-29)</span><button class="permalink" type="button" data-section="still-a-name" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p><span class="inline-code">/design-principles</span> itself is not published. It is not in the pstack skill list, which holds 60 skills, 24 of them <span class="inline-code">principle-*</span> leaves, and a code search across her public repositories returns nothing for the name. As far as the public record shows, the skill is private to her new project, and what is public is the principle leaves inside poteto-mode.</p>
+  <p>Two objections from her own thread are worth keeping, because neither was answered in the snapshot read on 29 December 2026. Daniel Miessler asked why these are skills an agent calls rather than the system's default behaviour, saying he keeps the same material in his constitution as base doctrine. And one reply asked how you eval a principle at all, since "a principle can be wrong for months before anything visibly breaks". That second question is the honest limit of this whole page: a principle is a bet on a judgement, and the evidence arrives late.</p>
+
+  <h2 id="try-this">Try this <span class="meta">(one thing, under an hour)</span><button class="permalink" type="button" data-section="try-this" aria-label="Copy link to this section" title="Copy link to this section">#</button></h2>
+  <p>Write three rules, not thirty. Each one line: a name, the situation that triggers it, and the choice it forces. Put them where the agent already reads (AGENTS.md is enough). Then ask for one thing in every reply: the name of the rule it applied and the decision that changed. A rule nobody can point at is a rule that is not doing anything, and the ones that never get named are the ones to delete.</p>
+
+  <footer>
+    Facts on this page were read from each source on 2026-12-29 by Instinct (an AI assistant): the pstack principles guide, Nygard's 2011 note and Fowler's 2026 restatement, the Spec Kit repository and its constitution command, Kiro's steering documentation, agents.md, agentskills.io and the repositories named above. Star counts and licences come from the GitHub API on the same day and change. Nothing here was installed or run, and no text was copied into this repository.
+  </footer>
+</main>
+<script>
+  document.querySelectorAll(".command-row code").forEach((code) => {
+    const command = code.textContent;
+    const parts = command.match(/\s+|\S+/g) || [];
+    code.replaceChildren(...parts.map((part) => {
+      if (/^\s+$/.test(part)) return document.createTextNode(part);
+      const token = document.createElement("span");
+      token.className = "command-token";
+      token.textContent = part;
+      return token;
+    }));
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-command");
+    if (!button) return;
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(button.dataset.command);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".permalink");
+    if (!button) return;
+    const original = button.textContent;
+    const url = location.origin + location.pathname + "#" + button.dataset.section;
+    try {
+      await navigator.clipboard.writeText(url);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+</script>
+<p class="ai-disclosure" style="font:12px/1.5 system-ui,sans-serif;text-align:center;padding:12px 16px;margin:20px auto;max-width:70ch">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+</body>
+</html>

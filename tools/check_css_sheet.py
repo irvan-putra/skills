@@ -27,6 +27,9 @@ PAGES = {
     "motion/index.html": "../site.css",
     "movie/index.html": "../site.css",
     "voice/index.html": "../site.css",
+    "design-principles/index.html": "../site.css",
+    "project-goals/index.html": "../site.css",
+    "empirical-research/index.html": "../site.css",
 }
 
 STYLE_RE = re.compile(r"<style[^>]*>(.*?)</style>", re.S)
